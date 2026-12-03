@@ -3,28 +3,25 @@ import { CLINIC_CONFIG } from '../config/clinic';
 import { WhatsAppIcon } from './BrandIcons';
 
 interface WhatsAppFloatProps {
-  elevatedAboveBanner: boolean;
+  elevatedAboveBanner?: boolean;
 }
 
-export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({ elevatedAboveBanner }) => {
+export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({
+  elevatedAboveBanner = false,
+}) => {
   return (
     <a
       href={CLINIC_CONFIG.contact.whatsappBaseUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Conversar com a ${CLINIC_CONFIG.name} pelo WhatsApp ${CLINIC_CONFIG.contact.whatsappDisplay}`}
-      title="Falar no WhatsApp"
-      style={{
-        right: 'max(1rem, env(safe-area-inset-right))',
-        bottom: elevatedAboveBanner ? undefined : 'max(1.25rem, env(safe-area-inset-bottom))',
-      }}
-      className={`whatsapp-float-pulse group fixed z-40 inline-flex h-14 w-14 touch-manipulation items-center justify-center rounded-full bg-[#25D366] text-white shadow-editorial transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-[#20bd5a] active:scale-95 sm:h-[58px] sm:w-[58px] ${
-        elevatedAboveBanner ? 'bottom-[13.5rem] sm:bottom-28' : ''
+      aria-label={`Conversar pelo WhatsApp da ${CLINIC_CONFIG.name} (${CLINIC_CONFIG.contact.whatsappDisplay})`}
+      className={`whatsapp-float-pulse group fixed right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] active:scale-95 sm:right-6 ${
+        elevatedAboveBanner ? 'bottom-28 sm:bottom-24' : 'bottom-5 sm:bottom-6'
       }`}
     >
-      <WhatsAppIcon className="h-7 w-7" />
-      <span className="pointer-events-none absolute right-[calc(100%+12px)] hidden whitespace-nowrap rounded-full border border-rosegold/35 bg-ivory/95 px-3.5 py-1.5 text-xs font-semibold text-wine-800 opacity-0 shadow-soft-rose backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:inline-block">
-        WhatsApp BioClinic
+      <WhatsAppIcon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+      <span className="pointer-events-none absolute right-16 hidden whitespace-nowrap rounded-full border border-champagne-300/45 bg-plum-900/95 px-3.5 py-1.5 text-xs font-semibold text-champagne-50 opacity-0 shadow-atelier backdrop-blur-sm transition-all duration-200 group-hover:opacity-100 sm:inline-block">
+        WhatsApp · {CLINIC_CONFIG.shortBrand}
       </span>
     </a>
   );

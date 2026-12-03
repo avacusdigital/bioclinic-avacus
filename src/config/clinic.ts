@@ -1,9 +1,10 @@
-export type ServiceCategory = 'facial' | 'corporal';
+export type ServiceCategory = 'harmonizacao' | 'rejuvenescimento' | 'corporal-integrativa';
 
 export interface ServiceItem {
   id: string;
   name: string;
   category: ServiceCategory;
+  categoryLabel: string;
   shortDescription: string;
   image: string;
   imageAlt: string;
@@ -18,7 +19,6 @@ export interface BeforeAfterItem {
   afterImage: string;
   beforeAlt: string;
   afterAlt: string;
-  /** Alterar para false quando substituído por fotografia real devidamente autorizada */
   isIllustrative: boolean;
 }
 
@@ -38,337 +38,313 @@ export interface DaySchedule {
 }
 
 /**
- * CONFIGURAÇÃO CENTRAL DA BIOCLINIC ESTÉTICA AVANÇADA
- * Altere dados de contato, URLs, horários, serviços e textos institucionais em um único lugar.
+ * CONFIGURAÇÃO CENTRAL — CLÍNICA DRA. MARIANA HARKBART (MH CLINIC)
+ * Altere dados institucionais, contatos, horários editáveis, serviços e SEO em um único lugar.
  */
 export const CLINIC_CONFIG = {
-  siteUrl: 'https://bioclinic-producao.vercel.app', // URL pública oficial em produção na Vercel
-  name: 'BioClinic Estética Avançada',
-  shortName: 'BioClinic',
-  tagline: 'Beleza em harmonia, cuidado em cada detalhe.',
-  specialty: 'Estética Avançada, Harmonização Facial e Corporal',
+  siteUrl: 'https://bioclinic-producao.vercel.app', // URL ativa na hospedagem Vercel
+  name: 'Clínica Dra. Mariana Harkbart — Harmonização Facial e Rejuvenescimento',
+  shortBrand: 'MH Clinic',
+  displayTitle: 'Dra. Mariana Harkbart',
+  legalName: 'M. R. H. Estética Avançada Ltda',
+  cnpj: '27.526.693/0001-07',
+  companySize: 'ME',
+  cnae: '96.02-5-02 — Atividades de estética e cuidados com a beleza',
+  tagline: 'Harmonização facial, rejuvenescimento e saúde integrativa com elegância e cuidado individualizado.',
+  specialty: 'Harmonização Facial, Rejuvenescimento Facial e Corporal e Saúde Integrativa',
+  focusAreas: [
+    'Harmonização Facial',
+    'Rejuvenescimento Facial',
+    'Rejuvenescimento Corporal',
+    'Saúde Integrativa',
+  ] as const,
   professional: {
-    name: 'Fabiana Tavares',
-    role: 'Responsável pela clínica',
-    registration: 'CRBM/MA 11622',
-    photo: '/images/fabiana-tavares.jpg',
-    photoAlt: 'Fabiana Tavares, responsável pela BioClinic Estética Avançada (CRBM/MA 11622)',
+    name: 'Dra. Mariana Harkbart',
+    role: 'Profissional Responsável',
+    registration: 'CRBM 20177 — CRBM-BA',
+    editorialImage: '/images/mh-about-editorial.jpg',
+    editorialImageAlt:
+      'Composição editorial de estética avançada e saúde integrativa — Clínica Dra. Mariana Harkbart',
   },
   logo: {
-    src: '/images/logo-bioclinic.jpg',
-    circleSrc: '/images/logo-bioclinic-circle.png',
-    alt: 'Logotipo oficial BioClinic Estética Avançada',
+    src: '/images/logo-mh-full.jpg',
+    markSrc: '/images/logo-mh-mark.png',
+    alt: 'Logotipo oficial MH Clinic — Clínica Dra. Mariana Harkbart',
   },
   hero: {
-    desktopImage: '/images/hero-bg-desktop.jpg',
-    mobileImage: '/images/hero-bg-mobile.jpg',
+    desktopImage: '/images/mh-hero-desktop.jpg',
+    mobileImage: '/images/mh-hero-mobile.jpg',
+    editorialCardImage: '/images/mh-about-editorial.jpg',
     mainImageAlt:
-      'Ambiente ilustrativo de clínica de estética avançada em tons nude rosado e rose gold',
+      'Ambiente editorial de harmonização facial, rejuvenescimento e saúde integrativa — MH Clinic em Vitória da Conquista - BA',
   },
   contact: {
-    phoneDisplay: '(98) 98811-1576',
-    phoneHref: 'tel:+5598988111576',
-    whatsappDisplay: '(98) 98811-1576',
-    whatsappInternational: '5598988111576',
-    whatsappBaseUrl: 'https://wa.me/5598988111576',
-    email: 'bioclinic.esteticavancada@gmail.com',
+    whatsappDisplay: '+55 77 9989-2025',
+    whatsappInternational: '557799892025',
+    whatsappBaseUrl: 'https://wa.me/557799892025',
+    /** Telefone alternativo identificado nos materiais (não configurado como WhatsApp) */
+    altPhoneDisplay: '(77) 98857-1073',
+    altPhoneHref: 'tel:+5577988571073',
+    emailCommercial: 'comercial.marianaharkbart@gmail.com',
+    emailInstitutional: 'institutoharmonizarvc@gmail.com',
     address: {
-      street: 'Av. Contorno Sul, 18',
-      neighborhood: 'Cohatrac, Itaguara',
-      city: 'São Luís',
-      state: 'MA',
-      stateFull: 'Maranhão',
-      postalCode: '65052-116',
+      building: 'Centro Médico Otávio Santos',
+      street: 'Avenida Otávio Santos',
+      /** Campo preparado para confirmação posterior entre 227 ou 223 */
+      number: '',
+      complement: '5º andar, Sala 501',
+      neighborhood: 'Recreio',
+      city: 'Vitória da Conquista',
+      state: 'BA',
+      stateFull: 'Bahia',
+      /** Campo preparado para confirmação posterior entre 45020-310 ou 45020-750 */
+      postalCode: '',
       country: 'BR',
-      full: 'Av. Contorno Sul, 18 - Cohatrac, Itaguara, São Luís - MA, CEP 65052-116',
+      full: 'Centro Médico Otávio Santos — Avenida Otávio Santos, 5º andar, Sala 501, Recreio, Vitória da Conquista - BA',
     },
-    mapsShareUrl: 'https://maps.app.goo.gl/ZWAND1789YxbTruf8?g_st=ac',
+    mapsShareUrl: 'https://maps.app.goo.gl/TjUTFV5BkANfPvb96?g_st=ac',
     mapsEmbedUrl:
-      'https://maps.google.com/maps?cid=8565621051884052575&hl=pt-BR&z=17&output=embed',
+      'https://maps.google.com/maps?cid=17559697157193031385&hl=pt-BR&z=17&output=embed',
   },
   social: {
     instagram: {
-      label: '@bioclinic_esteticavancada',
-      url: 'https://www.instagram.com/bioclinic_esteticavancada/',
+      label: '@dramarianaharkbart',
+      url: 'https://www.instagram.com/dramarianaharkbart/',
+    },
+    tiktok: {
+      label: '@dra.marianaharkbart',
+      url: 'https://www.tiktok.com/@dra.marianaharkbart',
     },
     facebook: {
-      label: 'Bioclinica Estética Avançada',
-      // Substitua pelo link direto da página oficial do Facebook caso possua URL personalizada
-      url: 'https://www.facebook.com/search/top?q=Bioclinica%20Est%C3%A9tica%20Avan%C3%A7ada',
+      label: 'Dra. Mari',
+      /** Preencha quando houver URL oficial confirmada do perfil */
+      url: '',
+    },
+    youtube: {
+      label: 'YouTube',
+      /** Estrutura preparada para adicionar o canal quando confirmado */
+      url: '',
     },
   },
   reviews: {
     googleReviewUrl:
-      'https://www.google.com/search?q=bioclinic+Est%C3%A9tica&oq=bioclinic+Est%C3%A9tica&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQRRgnGDsyBwgCEAAYgAQyCAgDEAAYFhgeMggIBBAAGBYYHjIHCAUQABjvBTIKCAYQABiABBiiBDIGCAcQRRg80gEIMjM3OWowajSoAg6wAgHxBXTXzxnrJgZ2&client=ms-android-samsung-a1-terr1-rvo0cqb&sourceid=chrome-mobile&source=chrome.ob&ie=UTF-8#sv=CAESzQEKuQEStgEKd0FERGJXZVlIS19tZGV3amRFRzExV3JfV1FtaTRQenFWbjNEVDVPcnF4cGwxRlRja3BnR1ZvaXhMbkdYWl93RXg2eG9YemFOc1duV0NGN3NhemRub1F3aUxOTTh3TU1DMWFROTctU1J6YTdRZmZPOHNiUlRYaXE4Ehc4YU1IYTZfbU00TGM1T1VQMTR2YjJBMBoiQUhOMEU3RnZhZFVCSmJVaDR5c3hNTFlhLTIxMS1BYUxudxIEODA1MRoBMyoAMAA4AUAAGAAg5ZiA-QtKAhAB',
+      'https://www.google.com/search?sca_esv=2849312dd47579c7&hl=pt-BR&authuser=0&sxsrf=AKL5yDgbCFgqU7mp78kTDXonKxwuJHLhXA:1796135141352&q=avalia%C3%A7%C3%B5es+sobre+cl%C3%ADnica+dra.+mariana+harkbart+%F0%9F%A6%8B+harmoniza%C3%A7%C3%A3o+facial+e+rejuvenescimento+vit%C3%B3ria+da+conquista&uds=AE2AFga3-KJMY8iC2KCV_cRuRVYCfPdw9s5FO_svDhdygjH5Q9Nk0Qf_3qGNKopam8wEI5J-rm8JSOanrKsjm46vJDyCA-LFbN0TvNmnMFJyfIHUlBefuDhCerevqPjT_dzk7iv5aOU-5BUXWPA1FgoChNqPuKISYP7JM_r0SicyX_Lys0IvKGKS4mPWyvo8bA1jqlRc2P8azqMipLdYGTSSmorn9I7Oh-gozEMgrRmtW5ahM6xEK8TUstApVe1lXTZfYTMMtUsKDe5wWmiyPDUrhwQXLixqtgDYyifNgJ4oj-VI58Tn_6CFAR5c4ARTgI_bEQGZTGjX8TI3cY4UWGOfK3rO7CcshL1shWjUOpzUenYcORi4GG08kIClacwG3-dk6EGTs4rTv0c07f5kyVcD6JfWDTVMSDo9IbeOoyirFC5wEnxBkvWjSau0fHUFSBw-B1Ly6S0fGdr3hSg34zhVW8FUhT2kWeuMLP7fzvtD7RE65uuK1989K5sZvLDiQFlLWzMmozWHcohcdV2ay5fOfYksZU-dpThde8JcAeGs4DpsFCIwi6Nfgnqxsz71HKL4Ou1SMLgQVXbGaPeA-iZbdG_noah86Qtg71om0aWk4dqYWUg-3y_E0Ep-AJvcCD24veQ9zDCqRA-PFShcPPzbh1ZOHDO-xLHpydne8WUMYeRrMmEfZldEAkyCYhASFvuc6CoDzcj-kM614HLsIjTQExT7SiohYa4P04OwUosl7n_e0TGmFzk&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c2ndRyi6p7LY-6hIw3QIqbnk2XgdxBVDJ0A0WWaiz6pgQM-e2OIuCHEGyHKm-E_lutb07maAVSpUbMoXAUNsZllVRMgncVKidEBawBfU6jthVp06rQDJBQs35jWA8YhlcvOMn9Ypkm0AB9Zi0K3jD0np8Of0yhD683akkf_ekujNvO3G_KFYLJAvI62e5mO-tBU5zx8E17z11qYIIflMK5N3hioq&sa=X&ved=2ahUKEwjngcbotLKYAxXDpZUCHY4yL5sQk8gLegQILhAB&ictx=1&stq=1&cs=1&lei=5dgOa6f7FMPL1sQPjuW82Qk#ebo=1',
   },
   seo: {
-    title: 'BioClinic Estética Avançada | Harmonização Facial e Corporal em São Luís - MA',
+    title:
+      'Dra. Mariana Harkbart | Harmonização Facial e Rejuvenescimento em Vitória da Conquista - BA',
     description:
-      'Conheça a BioClinic Estética Avançada em São Luís - MA. Procedimentos faciais e corporais, atendimento especializado e agendamento pelo WhatsApp.',
-    ogImage: '/og-image.jpg',
-    themeColor: '#F7E4DE',
+      'Clínica Dra. Mariana Harkbart (MH Clinic — CRBM 20177) em Vitória da Conquista - BA. Harmonização Facial, Full Face, Rejuvenescimento Facial e Corporal, Preenchimentos, Bioestimuladores de Colágeno, Fios de Sustentação e Saúde Integrativa.',
+    keywords:
+      'harmonização facial em Vitória da Conquista - BA, clínica de harmonização facial em Vitória da Conquista - BA, rejuvenescimento facial em Vitória da Conquista - BA, rejuvenescimento corporal em Vitória da Conquista - BA, preenchimento facial em Vitória da Conquista - BA, bioestimulador de colágeno em Vitória da Conquista - BA, fios de sustentação em Vitória da Conquista - BA, saúde integrativa em Vitória da Conquista - BA, harmonização facial Full Face em Vitória da Conquista - BA, Dra. Mariana Harkbart, MH Clinic',
+    ogImage: '/og-image.jpg?v=mh1',
+    themeColor: '#461E2A',
   },
   /**
-   * PARÂMETROS EDITÁVEIS DE AGENDAMENTO
-   * Os horários de abertura e fechamento seguem o expediente oficial da clínica.
-   * `slotIntervalMinutes` e `blockedDates` são parâmetros técnicos editáveis pelo administrador/desenvolvedor.
+   * PARÂMETROS EDITÁVEIS DE AGENDAMENTO E HORÁRIOS
+   * Nota institucional: devido à divergência entre fontes externas (Google Maps x WhatsApp Business),
+   * a exibição pública utiliza mensagem genérica de consulta pelo WhatsApp.
+   * Os parâmetros `weeklyHours` abaixo servem como configuração técnica editável para o formulário
+   * de solicitação de agendamento (com confirmação final realizada pela equipe no WhatsApp).
    */
   schedule: {
-    /** Intervalo técnico configurável entre opções de horário exibidas no formulário (em minutos) */
+    publicHoursNotice: 'Entre em contato pelo WhatsApp para consultar os horários de atendimento.',
     slotIntervalMinutes: 30,
-    /** Último horário permitido para início de atendimento (offset em minutos antes do fechamento; 0 inclui até o fechamento) */
     lastSlotBeforeCloseMinutes: 30,
-    /** Quantos meses futuros o calendário permite navegar */
     maxMonthsAhead: 3,
-    /** Datas excepcionalmente indisponíveis no formato YYYY-MM-DD (ex.: feriados) */
     blockedDates: [] as string[],
-    /** Horários indisponíveis por data específica no formato { 'YYYY-MM-DD': ['10:00', '14:30'] } */
     unavailableSlotsByDate: {} as Record<string, string[]>,
-    /** Horários recorrentemente indisponíveis por dia da semana (0=Dom..6=Sáb) */
     unavailableSlotsWeekly: {} as Record<number, string[]>,
-    /** Dias da semana: 0 = Domingo ... 6 = Sábado */
+    /** Dias da semana (editáveis conforme confirmação oficial da clínica): 0 = Domingo ... 6 = Sábado */
     weeklyHours: {
       0: { open: false, start: '', end: '', label: 'Fechado' },
-      1: { open: true, start: '09:30', end: '19:30', label: '09h30 às 19h30' },
-      2: { open: true, start: '09:30', end: '19:30', label: '09h30 às 19h30' },
-      3: { open: true, start: '09:30', end: '19:30', label: '09h30 às 19h30' },
-      4: { open: true, start: '09:30', end: '19:30', label: '09h30 às 19h30' },
-      5: { open: true, start: '09:30', end: '19:30', label: '09h30 às 19h30' },
-      6: { open: true, start: '10:00', end: '19:30', label: '10h às 19h30' },
+      1: { open: true, start: '09:00', end: '18:00', label: '09h00 às 18h00 (sujeito a confirmação)' },
+      2: { open: true, start: '09:00', end: '18:00', label: '09h00 às 18h00 (sujeito a confirmação)' },
+      3: { open: true, start: '09:00', end: '18:00', label: '09h00 às 18h00 (sujeito a confirmação)' },
+      4: { open: true, start: '09:00', end: '18:00', label: '09h00 às 18h00 (sujeito a confirmação)' },
+      5: { open: true, start: '09:00', end: '18:00', label: '09h00 às 18h00 (sujeito a confirmação)' },
+      6: { open: true, start: '09:00', end: '12:00', label: '09h00 às 12h00 (sujeito a confirmação)' },
     } as Record<number, DaySchedule>,
-    summaryLines: [
-      { days: 'Segunda a sexta', hours: '09h30 às 19h30' },
-      { days: 'Sábado', hours: '10h às 19h30' },
-      { days: 'Domingo', hours: 'Fechado' },
-    ],
   },
 } as const;
 
 export const NAV_LINKS = [
   { id: 'inicio', label: 'Início' },
-  { id: 'servicos', label: 'Serviços' },
-  { id: 'sobre', label: 'Sobre a Clínica' },
-  { id: 'antes-e-depois', label: 'Antes e Depois' },
-  { id: 'avaliacoes', label: 'Avalie a gente' },
+  { id: 'procedimentos', label: 'Procedimentos' },
+  { id: 'sobre', label: 'Dra. Mariana' },
+  { id: 'antes-e-depois', label: 'Resultados' },
+  { id: 'avaliacoes', label: 'Avaliações' },
   { id: 'agendamento', label: 'Agendamento' },
   { id: 'contato', label: 'Contato' },
   { id: 'faq', label: 'FAQ' },
 ] as const;
 
+/**
+ * 11 PROCEDIMENTOS OFICIAIS — CLÍNICA DRA. MARIANA HARKBART
+ */
 export const SERVICES: ServiceItem[] = [
-  // PROCEDIMENTOS FACIAIS
+  // CATEGORIA 1 — HARMONIZAÇÃO & CONTORNOS FACIAIS
   {
     id: 'harmonizacao-facial',
     name: 'Harmonização Facial',
-    category: 'facial',
+    category: 'harmonizacao',
+    categoryLabel: 'Harmonização Facial',
     shortDescription:
-      'Planejamento estético facial individualizado voltado ao equilíbrio e à simetria das proporções do rosto.',
-    image: '/images/facial-harmonizacao.jpg',
-    imageAlt: 'Ilustração editorial de Harmonização Facial na BioClinic Estética Avançada',
+      'Procedimentos voltados à harmonização e valorização das características faciais, respeitando a naturalidade e as proporções de cada rosto.',
+    image: '/images/proc-harmonizacao-facial.jpg',
+    imageAlt: 'Harmonização Facial em Vitória da Conquista - BA — Clínica Dra. Mariana Harkbart',
   },
   {
-    id: 'limpeza-de-pele',
-    name: 'Limpeza de Pele',
-    category: 'facial',
+    id: 'harmonizacao-facial-full-face',
+    name: 'Harmonização Facial Full Face',
+    category: 'harmonizacao',
+    categoryLabel: 'Harmonização Facial',
     shortDescription:
-      'Higienização facial profissional dedicada ao cuidado da pele e à remoção de impurezas superficiais.',
-    image: '/images/facial-limpeza.jpg',
-    imageAlt: 'Ilustração editorial de Limpeza de Pele na BioClinic Estética Avançada',
+      'Abordagem de harmonização facial que considera o conjunto das características do rosto em um planejamento integrado e individualizado.',
+    image: '/images/proc-full-face.jpg',
+    imageAlt: 'Harmonização Facial Full Face em Vitória da Conquista - BA — MH Clinic',
   },
   {
-    id: 'peeling-quimico',
-    name: 'Peeling Químico',
-    category: 'facial',
+    id: 'preenchimentos-faciais',
+    name: 'Preenchimentos Faciais',
+    category: 'harmonizacao',
+    categoryLabel: 'Harmonização Facial',
     shortDescription:
-      'Protocolo facial estético com aplicação controlada de ativos selecionados conforme avaliação individual.',
-    image: '/images/facial-peeling.jpg',
-    imageAlt: 'Ilustração editorial de Peeling Químico na BioClinic Estética Avançada',
+      'Procedimentos voltados à harmonização e valorização dos contornos faciais, planejados conforme avaliação individual.',
+    image: '/images/proc-preenchimentos.jpg',
+    imageAlt: 'Preenchimentos Faciais em Vitória da Conquista - BA — Dra. Mariana Harkbart',
   },
   {
-    id: 'microagulhamento',
-    name: 'Microagulhamento',
-    category: 'facial',
+    id: 'reducao-de-rugas-periorais',
+    name: 'Redução de Rugas Periorais',
+    category: 'harmonizacao',
+    categoryLabel: 'Harmonização Facial',
     shortDescription:
-      'Procedimento estético facial realizado com técnica específica e protocolo definido para cada pele.',
-    image: '/images/facial-microagulhamento.jpg',
-    imageAlt: 'Ilustração editorial de Microagulhamento na BioClinic Estética Avançada',
+      'Procedimentos voltados aos cuidados estéticos das linhas e rugas ao redor dos lábios, definidos mediante avaliação personalizada.',
+    image: '/images/proc-rugas-periorais.jpg',
+    imageAlt: 'Redução de Rugas Periorais em Vitória da Conquista - BA — MH Clinic',
   },
+
+  // CATEGORIA 2 — REJUVENESCIMENTO & PELE
   {
     id: 'rejuvenescimento-facial',
     name: 'Rejuvenescimento Facial',
-    category: 'facial',
+    category: 'rejuvenescimento',
+    categoryLabel: 'Rejuvenescimento & Pele',
     shortDescription:
-      'Cuidado estético facial planejado de forma personalizada para valorizar a vitalidade e o viço da pele.',
-    image: '/images/facial-rejuvenescimento.jpg',
-    imageAlt: 'Ilustração editorial de Rejuvenescimento Facial na BioClinic Estética Avançada',
+      'Tratamentos voltados aos cuidados estéticos e ao rejuvenescimento facial, acompanhados de forma individualizada.',
+    image: '/images/proc-rejuvenescimento-facial.jpg',
+    imageAlt: 'Rejuvenescimento Facial em Vitória da Conquista - BA — Dra. Mariana Harkbart',
   },
   {
-    id: 'skinbooster',
-    name: 'Skinbooster',
-    category: 'facial',
+    id: 'rejuvenescimento-de-pescoco',
+    name: 'Rejuvenescimento de Pescoço',
+    category: 'rejuvenescimento',
+    categoryLabel: 'Rejuvenescimento & Pele',
     shortDescription:
-      'Procedimento estético voltado à hidratação cutânea, com indicação definida em avaliação profissional.',
-    image: '/images/facial-skinbooster.jpg',
-    imageAlt: 'Ilustração editorial de Skinbooster na BioClinic Estética Avançada',
+      'Procedimentos voltados aos cuidados estéticos da região do pescoço, integrados à atenção com a qualidade da pele.',
+    image: '/images/proc-rejuvenescimento-pescoco.jpg',
+    imageAlt: 'Rejuvenescimento de Pescoço em Vitória da Conquista - BA — MH Clinic',
   },
   {
-    id: 'botox-3-areas',
-    name: 'Botox — 3 áreas',
-    category: 'facial',
+    id: 'bioestimuladores-de-colageno',
+    name: 'Bioestimuladores de Colágeno',
+    category: 'rejuvenescimento',
+    categoryLabel: 'Rejuvenescimento & Pele',
     shortDescription:
-      'Aplicação estética planejada em três regiões faciais, conforme análise individual da expressão.',
-    image: '/images/facial-botox.jpg',
-    imageAlt: 'Ilustração editorial de Botox 3 áreas na BioClinic Estética Avançada',
+      'Tratamentos voltados à estimulação da produção de colágeno, planejados conforme análise das necessidades individuais da pele.',
+    image: '/images/proc-bioestimuladores.jpg',
+    imageAlt: 'Bioestimuladores de Colágeno em Vitória da Conquista - BA — Dra. Mariana Harkbart',
   },
   {
-    id: 'limpeza-de-pele-peeling-quimico',
-    name: 'Limpeza de Pele + Peeling Químico',
-    category: 'facial',
+    id: 'fios-de-sustentacao',
+    name: 'Fios de Sustentação',
+    category: 'rejuvenescimento',
+    categoryLabel: 'Rejuvenescimento & Pele',
     shortDescription:
-      'Protocolo combinado que integra higienização facial profissional e aplicação de peeling químico.',
-    image: '/images/facial-limpeza-peeling.jpg',
-    imageAlt: 'Ilustração editorial de Limpeza de Pele associada a Peeling Químico',
+      'Procedimentos estéticos voltados à sustentação e ao tratamento da flacidez, conforme indicação profissional.',
+    image: '/images/proc-fios-sustentacao.jpg',
+    imageAlt: 'Fios de Sustentação em Vitória da Conquista - BA — MH Clinic',
   },
   {
-    id: 'limpeza-de-pele-skinbooster',
-    name: 'Limpeza de Pele + Skinbooster',
-    category: 'facial',
+    id: 'luminous-skin',
+    name: 'Luminous Skin',
+    category: 'rejuvenescimento',
+    categoryLabel: 'Rejuvenescimento & Pele',
     shortDescription:
-      'Associação de limpeza facial profissional e protocolo Skinbooster sob orientação individualizada.',
-    image: '/images/facial-limpeza-skinbooster.jpg',
-    imageAlt: 'Ilustração editorial de Limpeza de Pele associada a Skinbooster',
+      'Opção de cuidado estético da pele oferecida na clínica, com avaliação e condução individualizadas.',
+    image: '/images/proc-luminous-skin.jpg',
+    imageAlt: 'Luminous Skin — cuidado estético da pele em Vitória da Conquista - BA',
   },
 
-  // PROCEDIMENTOS CORPORAIS
+  // CATEGORIA 3 — CORPORAL & SAÚDE INTEGRATIVA
   {
-    id: 'harmonizacao-corporal',
-    name: 'Harmonização Corporal',
-    category: 'corporal',
+    id: 'remocao-de-gordura-localizada',
+    name: 'Remoção de Gordura Localizada',
+    category: 'corporal-integrativa',
+    categoryLabel: 'Corporal & Saúde Integrativa',
     shortDescription:
-      'Abordagem estética corporal personalizada com foco na proporção e no cuidado individual de cada região.',
-    image: '/images/corporal-harmonizacao.jpg',
-    imageAlt: 'Ilustração editorial de Harmonização Corporal na BioClinic Estética Avançada',
+      'Tratamentos estéticos direcionados à gordura localizada, definidos conforme avaliação presencial individual.',
+    image: '/images/proc-gordura-localizada.jpg',
+    imageAlt: 'Tratamentos estéticos corporais em Vitória da Conquista - BA — MH Clinic',
   },
   {
-    id: 'criolipolise',
-    name: 'Criolipólise',
-    category: 'corporal',
+    id: 'saude-integrativa-estetica',
+    name: 'Saúde Integrativa / Estética Facial e Corporal',
+    category: 'corporal-integrativa',
+    categoryLabel: 'Corporal & Saúde Integrativa',
     shortDescription:
-      'Procedimento estético corporal por resfriamento controlado, indicado após avaliação presencial.',
-    image: '/images/corporal-criolipolise.jpg',
-    imageAlt: 'Ilustração editorial de Criolipólise na BioClinic Estética Avançada',
-  },
-  {
-    id: 'carboxiterapia',
-    name: 'Carboxiterapia',
-    category: 'corporal',
-    shortDescription:
-      'Técnica de estética corporal aplicada de acordo com a região e os objetivos definidos em consulta.',
-    image: '/images/corporal-carboxiterapia.jpg',
-    imageAlt: 'Ilustração editorial de Carboxiterapia na BioClinic Estética Avançada',
-  },
-  {
-    id: 'corrente-russa',
-    name: 'Corrente Russa',
-    category: 'corporal',
-    shortDescription:
-      'Protocolo corporal com eletroestimulação realizado em sessões planejadas individualmente.',
-    image: '/images/corporal-corrente-russa.jpg',
-    imageAlt: 'Ilustração editorial de Corrente Russa na BioClinic Estética Avançada',
-  },
-  {
-    id: 'detox-corporal',
-    name: 'Detox Corporal',
-    category: 'corporal',
-    shortDescription:
-      'Protocolo estético corporal voltado ao cuidado integrado e à sensação de leveza e bem-estar.',
-    image: '/images/corporal-detox.jpg',
-    imageAlt: 'Ilustração editorial de Detox Corporal na BioClinic Estética Avançada',
+      'Área de atuação institucional que integra cuidados de estética facial e corporal à visão acolhedora da saúde integrativa.',
+    image: '/images/proc-saude-integrativa.jpg',
+    imageAlt: 'Saúde Integrativa e Estética Facial e Corporal em Vitória da Conquista - BA',
   },
 ];
 
 /**
  * GALERIA ANTES E DEPOIS
- * Imagens provisórias geradas por IA apenas para demonstração visual do comparador.
- * Para substituir por registros reais autorizados, atualize os caminhos das imagens
- * e altere `isIllustrative` para `false`.
+ * Preparada para receber fotografias reais e devidamente autorizadas de pacientes.
+ * Mantida vazia até autorização formal para não exibir pacientes ou resultados fictícios.
  */
-export const BEFORE_AFTER_GALLERY: BeforeAfterItem[] = [
-  {
-    id: 'ba-harmonizacao-facial',
-    procedure: 'Harmonização Facial',
-    category: 'facial',
-    caption: 'Demonstração ilustrativa do comparador interativo para Harmonização Facial.',
-    beforeImage: '/images/ba-1-before.jpg',
-    afterImage: '/images/ba-1-after.jpg',
-    beforeAlt: 'Imagem ilustrativa demonstrativa — Antes (Harmonização Facial)',
-    afterAlt: 'Imagem ilustrativa demonstrativa — Depois (Harmonização Facial)',
-    isIllustrative: true,
-  },
-  {
-    id: 'ba-limpeza-skinbooster',
-    procedure: 'Limpeza de Pele + Skinbooster',
-    category: 'facial',
-    caption: 'Demonstração ilustrativa do comparador interativo para protocolo facial combinado.',
-    beforeImage: '/images/ba-2-before.jpg',
-    afterImage: '/images/ba-2-after.jpg',
-    beforeAlt: 'Imagem ilustrativa demonstrativa — Antes (Limpeza de Pele + Skinbooster)',
-    afterAlt: 'Imagem ilustrativa demonstrativa — Depois (Limpeza de Pele + Skinbooster)',
-    isIllustrative: true,
-  },
-  {
-    id: 'ba-rejuvenescimento-facial',
-    procedure: 'Rejuvenescimento Facial',
-    category: 'facial',
-    caption: 'Demonstração ilustrativa do comparador interativo para Rejuvenescimento Facial.',
-    beforeImage: '/images/ba-3-before.jpg',
-    afterImage: '/images/ba-3-after.jpg',
-    beforeAlt: 'Imagem ilustrativa demonstrativa — Antes (Rejuvenescimento Facial)',
-    afterAlt: 'Imagem ilustrativa demonstrativa — Depois (Rejuvenescimento Facial)',
-    isIllustrative: true,
-  },
-  {
-    id: 'ba-peeling-quimico',
-    procedure: 'Peeling Químico',
-    category: 'facial',
-    caption: 'Demonstração ilustrativa do comparador interativo para Peeling Químico.',
-    beforeImage: '/images/ba-4-before.jpg',
-    afterImage: '/images/ba-4-after.jpg',
-    beforeAlt: 'Imagem ilustrativa demonstrativa — Antes (Peeling Químico)',
-    afterAlt: 'Imagem ilustrativa demonstrativa — Depois (Peeling Químico)',
-    isIllustrative: true,
-  },
-];
+export const BEFORE_AFTER_GALLERY: BeforeAfterItem[] = [];
 
+/**
+ * FAQ — 6 PERGUNTAS FREQUENTES ADAPTADAS À DRA. MARIANA HARKBART
+ */
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'faq-avaliacao',
-    question: 'Preciso passar por uma avaliação antes de realizar o procedimento?',
+    id: 'faq-harmonizacao-full-face',
+    question: 'Qual é a diferença entre Harmonização Facial e Harmonização Facial Full Face?',
     answer:
-      'Sim. A avaliação prévia é fundamental para conhecer suas expectativas, analisar as características individuais da pele ou da região corporal e definir com segurança qual procedimento é mais indicado para o seu caso.',
+      'Enquanto a harmonização facial pode focar em regiões específicas conforme a queixa de cada pessoa, a abordagem Full Face avalia o rosto em conjunto para buscar equilíbrio harmônico entre as proporções faciais. A indicação mais adequada é definida individualmente durante a avaliação presencial.',
   },
   {
-    id: 'faq-dor',
-    question: 'Os procedimentos estéticos são dolorosos?',
+    id: 'faq-preenchimentos-bioestimuladores',
+    question: 'Como funcionam os Preenchimentos Faciais e os Bioestimuladores de Colágeno?',
     answer:
-      'A sensibilidade varia de pessoa para pessoa e depende diretamente do tipo de procedimento escolhido. Durante a avaliação individual, a profissional explica o que esperar em termos de conforto e quais medidas podem ser adotadas para tornar o atendimento o mais tranquilo possível.',
+      'Os preenchimentos faciais são voltados à harmonização e valorização dos contornos do rosto, enquanto os bioestimuladores atuam na estimulação da produção de colágeno. Durante a consulta, a Dra. Mariana Harkbart avalia as características individuais da pele para indicar o plano mais compatível com cada objetivo.',
   },
   {
-    id: 'faq-recuperacao',
-    question: 'Quanto tempo dura a recuperação após um procedimento?',
+    id: 'faq-fios-rejuvenescimento',
+    question: 'Em que casos são indicados os Fios de Sustentação e o Rejuvenescimento Facial?',
     answer:
-      'O tempo de recuperação depende do procedimento realizado e da resposta individual de cada organismo. Enquanto alguns cuidados permitem retorno imediato à rotina, outros podem exigir atenção específica por alguns dias — todos os detalhes são informados individualmente antes do atendimento.',
+      'Os fios de sustentação e os tratamentos de rejuvenescimento facial e de pescoço são voltados ao cuidado da qualidade da pele e da flacidez, sempre conforme indicação profissional obtida em avaliação individualizada.',
   },
   {
-    id: 'faq-permanencia',
-    question: 'Os resultados dos procedimentos são permanentes?',
+    id: 'faq-corporal-integrativa',
+    question: 'A clínica oferece cuidados corporais e acompanhamento em Saúde Integrativa?',
     answer:
-      'A duração dos efeitos varia conforme a técnica aplicada, as características biológicas de cada pessoa e os cuidados adotados na rotina. Por isso, a expectativa de duração e a necessidade de manutenção são orientadas de forma personalizada pela profissional.',
+      'Sim. Além dos tratamentos faciais, a Clínica Dra. Mariana Harkbart atua em rejuvenescimento corporal, tratamentos estéticos direcionados à gordura localizada e Saúde Integrativa voltada à estética facial e corporal, com atendimento personalizado.',
   },
   {
-    id: 'faq-cuidados',
-    question: 'Quais cuidados devo ter após realizar um procedimento?',
+    id: 'faq-agendamento',
+    question: 'Como funciona o agendamento de avaliação ou procedimento?',
     answer:
-      'As orientações pós-procedimento são sempre individualizadas conforme a técnica realizada. De modo geral, seguir rigorosamente as recomendações passadas pela profissional responsável — incluindo cuidados com a pele, exposição solar e retorno quando indicado — é essencial para uma boa evolução.',
+      'Você pode montar sua solicitação diretamente na seção de Agendamento aqui no site ou iniciar uma conversa pelo WhatsApp oficial (+55 77 9989-2025). Nossa equipe recebe sua solicitação e confirma a disponibilidade diretamente pelo WhatsApp.',
+  },
+  {
+    id: 'faq-localizacao-horarios',
+    question: 'Onde fica a clínica e como consultar os horários de atendimento?',
+    answer:
+      'A Clínica Dra. Mariana Harkbart está localizada no Centro Médico Otávio Santos — Avenida Otávio Santos, 5º andar, Sala 501, bairro Recreio, em Vitória da Conquista - BA. Entre em contato pelo WhatsApp para consultar os horários de atendimento atualizados.',
   },
 ];

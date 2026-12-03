@@ -4,8 +4,9 @@ import { execFileSync } from 'child_process';
 import { Jimp } from 'jimp';
 
 const ROOT = process.cwd();
-const LOGO_PATH = path.join(ROOT, 'assets-src', 'logo-oficial.jpg');
-const CLINIC_IMG_PATH = path.join(ROOT, 'assets-src', 'generated', 'hero-clinic.jpg');
+const LOGO_FULL_PATH = path.join(ROOT, 'public', 'images', 'logo-mh-full.jpg');
+const EDITORIAL_IMG_PATH = path.join(ROOT, 'public', 'images', 'mh-about-editorial.jpg');
+const HERO_BG_PATH = path.join(ROOT, 'public', 'images', 'mh-hero-desktop.jpg');
 const TMP_HTML = path.join(ROOT, 'scripts', '.tmp-og-art.html');
 const TMP_PNG = path.join(ROOT, 'scripts', '.tmp-og-art.png');
 const OUT_OG_JPG = path.join(ROOT, 'public', 'og-image.jpg');
@@ -23,30 +24,16 @@ function findBrowser() {
   throw new Error('Chrome/Edge executable not found for OG art rendering.');
 }
 
-async function prepareCroppedLogoDataUri() {
-  const img = await Jimp.read(LOGO_PATH);
-  const w = img.width;
-  const h = img.height;
-  // Preserva 100% da arte e proporção da logo oficial removendo apenas margens excessivas
-  img.crop({
-    x: Math.round(w * 0.13),
-    y: Math.round(h * 0.24),
-    w: Math.round(w * 0.74),
-    h: Math.round(h * 0.48),
-  });
-  const buf = await img.getBuffer('image/png');
-  return `data:image/png;base64,${buf.toString('base64')}`;
-}
-
-function fileToDataUri(filePath, mime) {
+function fileToDataUri(filePath, mime = 'image/jpeg') {
   const b64 = fs.readFileSync(filePath).toString('base64');
   return `data:${mime};base64,${b64}`;
 }
 
 async function main() {
   const browser = findBrowser();
-  const logoUri = await prepareCroppedLogoDataUri();
-  const clinicUri = fileToDataUri(CLINIC_IMG_PATH, 'image/jpeg');
+  const logoUri = fileToDataUri(LOGO_FULL_PATH, 'image/jpeg');
+  const editorialUri = fileToDataUri(EDITORIAL_IMG_PATH, 'image/jpeg');
+  const heroBgUri = fileToDataUri(HERO_BG_PATH, 'image/jpeg');
 
   const html = `<!doctype html>
 <html lang="pt-BR">
@@ -54,178 +41,200 @@ async function main() {
   <meta charset="UTF-8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Gilda+Display&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background: #F7E4DE;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      color: #4A1010;
+      background: #461E2A;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      color: #FCF9F4;
       -webkit-font-smoothing: antialiased;
     }
     .canvas {
       position: relative;
       width: 1200px;
       height: 630px;
-      background:
-        radial-gradient(circle at 14% 16%, rgba(255, 253, 251, 0.78), transparent 46%),
-        radial-gradient(circle at 80% 85%, rgba(199, 146, 130, 0.22), transparent 48%),
-        linear-gradient(122deg, #F7E4DE 0%, #FAF0EC 56%, #F3DBD3 100%);
+      background: linear-gradient(132deg, #2B0E17 0%, #461E2A 54%, #35141E 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 46px 56px;
+      overflow: hidden;
+    }
+    .bg-wash {
+      position: absolute;
+      inset: 0;
+      background-image: url('${heroBgUri}');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.14;
+      filter: grayscale(30%);
+    }
+    .glow-1 {
+      position: absolute;
+      left: -80px;
+      top: -60px;
+      width: 440px;
+      height: 440px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(231, 208, 188, 0.18), transparent 65%);
+    }
+    .glow-2 {
+      position: absolute;
+      right: 220px;
+      bottom: -90px;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(198, 169, 139, 0.16), transparent 65%);
     }
     .frame-outer {
       position: absolute;
       inset: 18px;
-      border: 1.5px solid rgba(199, 146, 130, 0.72);
+      border: 1.5px solid rgba(231, 208, 188, 0.48);
       border-radius: 26px;
       pointer-events: none;
     }
     .frame-inner {
       position: absolute;
       inset: 25px;
-      border: 1px solid rgba(199, 146, 130, 0.28);
+      border: 1px solid rgba(231, 208, 188, 0.18);
       border-radius: 20px;
       pointer-events: none;
     }
     .left {
       position: relative;
       z-index: 2;
-      width: 655px;
+      width: 675px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding-left: 10px;
     }
-    .top-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      width: fit-content;
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(255, 253, 251, 0.92);
-      border: 1px solid rgba(199, 146, 130, 0.55);
+      background: rgba(34, 11, 18, 0.56);
+      border: 1px solid rgba(231, 208, 188, 0.36);
+      font-family: 'Josefin Sans', sans-serif;
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-weight: 600;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #4A1010;
+      color: #E7D0BC;
     }
     .pill-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 999px;
-      background: #9E6657;
+      background: #E7D0BC;
     }
-    .brand-lockup {
+    .brand-row {
       margin-top: 22px;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
-    .logo-card {
-      width: 148px;
+    .logo-box {
+      width: 170px;
       height: 112px;
-      border-radius: 22px;
-      background: #F7E4DE;
-      border: 1.5px solid rgba(199, 146, 130, 0.75);
-      box-shadow: 0 14px 32px -14px rgba(74, 16, 16, 0.2);
+      border-radius: 20px;
+      background: #461E2A;
+      border: 1.5px solid rgba(231, 208, 188, 0.52);
+      box-shadow: 0 18px 36px -14px rgba(18, 4, 8, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px;
       flex-shrink: 0;
     }
-    .logo-card img {
+    .logo-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-    .brand-titles h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.05;
-      color: #4A1010;
-      letter-spacing: -0.015em;
+    .titles h1 {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.06;
+      color: #FCF9F4;
+      letter-spacing: -0.01em;
     }
-    .brand-titles .sub {
-      margin-top: 6px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
+    .titles .sub {
+      margin-top: 8px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: #9E6657;
+      color: #E7D0BC;
     }
     .divider {
       margin: 24px 0 20px;
-      width: 110px;
-      height: 2.5px;
+      width: 150px;
+      height: 1.8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #4A1010 0%, #C79282 100%);
+      background: linear-gradient(90deg, #E7D0BC 0%, #C6A98B 60%, transparent 100%);
     }
     .headline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 33px;
-      font-weight: 600;
-      font-style: italic;
-      line-height: 1.22;
-      color: #4A1010;
-      max-width: 600px;
+      font-family: 'Gilda Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.24;
+      color: #F5ECDF;
+      max-width: 625px;
     }
-    .specialty-row {
-      margin-top: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #6B2A2A;
+    .pillars {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: rgba(231, 208, 188, 0.85);
     }
-    .footer-card {
-      margin-top: 28px;
+    .meta-card {
+      margin-top: 26px;
       display: inline-flex;
       align-items: center;
-      gap: 20px;
-      padding: 13px 22px;
+      gap: 22px;
+      padding: 14px 24px;
       border-radius: 18px;
-      background: rgba(255, 253, 251, 0.88);
-      border: 1px solid rgba(199, 146, 130, 0.45);
-      box-shadow: 0 10px 26px -12px rgba(74, 16, 16, 0.14);
+      background: rgba(34, 11, 18, 0.62);
+      border: 1px solid rgba(231, 208, 188, 0.34);
       width: fit-content;
     }
-    .footer-item .lbl {
+    .meta-item .lbl {
+      font-family: 'Josefin Sans', sans-serif;
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #9E6657;
+      color: #C6A98B;
     }
-    .footer-item .val {
-      margin-top: 2px;
+    .meta-item .val {
+      margin-top: 3px;
       font-size: 15px;
-      font-weight: 700;
-      color: #4A1010;
+      font-weight: 600;
+      color: #FCF9F4;
     }
     .v-sep {
       width: 1px;
-      height: 30px;
-      background: rgba(199, 146, 130, 0.5);
+      height: 32px;
+      background: rgba(231, 208, 188, 0.32);
     }
 
     .right {
       position: relative;
       z-index: 2;
-      width: 405px;
-      height: 510px;
+      width: 382px;
+      height: 504px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,17 +242,17 @@ async function main() {
     .arch-outline {
       position: absolute;
       inset: -10px -10px 10px 10px;
-      border: 1.5px solid rgba(199, 146, 130, 0.72);
-      border-radius: 210px 210px 28px 28px;
+      border: 1.5px solid rgba(231, 208, 188, 0.52);
+      border-radius: 196px 196px 26px 26px;
     }
     .arch-photo {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 205px 205px 24px 24px;
+      border-radius: 192px 192px 22px 22px;
       overflow: hidden;
-      border: 4px solid #FFFDFB;
-      box-shadow: 0 26px 56px -18px rgba(74, 16, 16, 0.28);
+      border: 2.5px solid rgba(231, 208, 188, 0.65);
+      box-shadow: 0 28px 60px -18px rgba(15, 3, 7, 0.68);
     }
     .arch-photo img {
       width: 100%;
@@ -255,53 +264,57 @@ async function main() {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(247, 228, 222, 0.06) 0%, rgba(74, 16, 16, 0.12) 100%);
+      background: linear-gradient(180deg, rgba(49, 18, 28, 0.06) 0%, rgba(49, 18, 28, 0.34) 100%);
     }
-    .bottom-wine-bar {
+    .bottom-bar {
       position: absolute;
       left: 56px;
       right: 56px;
       bottom: 18px;
-      height: 4px;
+      height: 3px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #4A1010 0%, #C79282 55%, transparent 100%);
+      background: linear-gradient(90deg, #E7D0BC 0%, #C6A98B 48%, transparent 100%);
     }
   </style>
 </head>
 <body>
   <div class="canvas">
+    <div class="bg-wash"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
     <div class="frame-outer"></div>
     <div class="frame-inner"></div>
 
     <div class="left">
-      <div class="top-row">
-        <span class="pill"><span class="pill-dot"></span>São Luís - MA</span>
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>Vitória da Conquista · Bahia</span>
       </div>
 
-      <div class="brand-lockup">
-        <div class="logo-card">
-          <img src="${logoUri}" alt="Logo BioClinic" />
+      <div class="brand-row">
+        <div class="logo-box">
+          <img src="${logoUri}" alt="Logotipo oficial MH Clinic" />
         </div>
-        <div class="brand-titles">
-          <h1>BioClinic</h1>
-          <div class="sub">Estética Avançada</div>
+        <div class="titles">
+          <h1>Dra. Mariana<br />Harkbart</h1>
+          <div class="sub">MH Clinic · Estética Avançada</div>
         </div>
       </div>
 
       <div class="divider"></div>
 
-      <p class="headline">Beleza e harmonia, cuidado em cada detalhe.</p>
-      <p class="specialty-row">Harmonização Facial e Corporal · Procedimentos Faciais e Corporais</p>
+      <p class="headline">Harmonização Facial, Rejuvenescimento e Saúde Integrativa.</p>
+      <p class="pillars">Centro Médico Otávio Santos · Sala 501 · Recreio</p>
 
-      <div class="footer-card">
-        <div class="footer-item">
-          <div class="lbl">Responsável</div>
-          <div class="val">Fabiana Tavares · CRBM/MA 11622</div>
+      <div class="meta-card">
+        <div class="meta-item">
+          <div class="lbl">Registro Profissional</div>
+          <div class="val">CRBM 20177 — CRBM-BA</div>
         </div>
         <div class="v-sep"></div>
-        <div class="footer-item">
-          <div class="lbl">Agendamento</div>
-          <div class="val">(98) 98811-1576</div>
+        <div class="meta-item">
+          <div class="lbl">WhatsApp</div>
+          <div class="val">+55 77 9989-2025</div>
         </div>
       </div>
     </div>
@@ -309,11 +322,11 @@ async function main() {
     <div class="right">
       <div class="arch-outline"></div>
       <div class="arch-photo">
-        <img src="${clinicUri}" alt="Ambiente estético BioClinic" />
+        <img src="${editorialUri}" alt="Identidade editorial MH Clinic" />
       </div>
     </div>
 
-    <div class="bottom-wine-bar"></div>
+    <div class="bottom-bar"></div>
   </div>
 </body>
 </html>`;
@@ -346,10 +359,12 @@ async function main() {
   fs.rmSync(TMP_PNG, { force: true });
 
   const stats = fs.statSync(OUT_OG_JPG);
-  console.log(`Generated exclusive Open Graph art: public/og-image.jpg (${rendered.width}x${rendered.height}, ${Math.round(stats.size / 1024)} KB)`);
+  console.log(
+    `✅ Open Graph exclusivo MH Clinic gerado: public/og-image.jpg (${rendered.width}x${rendered.height}, ${Math.round(stats.size / 1024)} KB)`,
+  );
 }
 
 main().catch((err) => {
-  console.error('Failed rendering OG art:', err);
+  console.error('❌ Falha ao gerar Open Graph MH Clinic:', err);
   process.exit(1);
 });

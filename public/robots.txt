@@ -1,5 +1,5 @@
-# BioClinic Estética Avançada — robots.txt
-# Permite rastreamento por mecanismos de busca e rastreadores de IA autorizados.
+# Clínica Dra. Mariana Harkbart (MH Clinic) — robots.txt
+# Permite rastreamento por mecanismos de busca e rastreadores autorizados.
 # Não bloqueia CSS, JS ou assets essenciais para renderização.
 
 User-agent: *

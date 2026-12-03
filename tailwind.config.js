@@ -5,38 +5,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        blush: {
-          50: '#FDF8F6',
-          100: '#FAF0EC',
-          200: '#F7E4DE',
-          300: '#EED0C6',
-          400: '#DFB3A4',
+        // Paleta exclusiva MH Clinic — extraída diretamente do logotipo oficial (#461E2A + #E7D0BC)
+        plum: {
+          50: '#F7EFF2',
+          100: '#EADBE0',
+          600: '#6F3647',
+          700: '#5A2837',
+          800: '#461E2A',
+          900: '#31121C',
+          950: '#220B12',
         },
-        rosegold: {
-          light: '#E4C2B4',
-          DEFAULT: '#C79282',
-          dark: '#9E6657',
-          metallic: '#B87E6E',
+        champagne: {
+          50: '#FCF9F4',
+          100: '#F5ECDF',
+          200: '#E7D0BC',
+          300: '#D7B99D',
+          400: '#C6A98B',
+          500: '#AE8E6E',
+          600: '#8F7154',
+          700: '#72583F',
         },
-        wine: {
-          50: '#F9F0EE',
-          100: '#EEDAD6',
-          600: '#762626',
-          700: '#5E1818',
-          800: '#4A1010',
-          900: '#340A0A',
-        },
-        ivory: '#FFFDFB',
+        alabaster: '#FAF8F5',
+        silk: '#F3ECE4',
+        sand: '#E8DDD1',
+        ink: '#2E1820',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Gilda Display"', 'Georgia', 'serif'],
+        brand: ['"Josefin Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        editorial: '0 22px 54px -20px rgba(74, 16, 16, 0.16)',
-        'soft-rose': '0 14px 36px -14px rgba(199, 146, 130, 0.30)',
-        card: '0 10px 30px -12px rgba(74, 16, 16, 0.09)',
-        'card-hover': '0 20px 44px -14px rgba(74, 16, 16, 0.18)',
+        atelier: '0 24px 60px -22px rgba(49, 18, 28, 0.22)',
+        'soft-gold': '0 14px 36px -14px rgba(174, 142, 110, 0.26)',
+        'card-mh': '0 12px 32px -14px rgba(49, 18, 28, 0.10)',
+        'card-mh-hover': '0 22px 46px -14px rgba(49, 18, 28, 0.18)',
       },
       borderRadius: {
         '4xl': '2rem',

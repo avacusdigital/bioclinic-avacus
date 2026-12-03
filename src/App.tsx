@@ -19,6 +19,7 @@ import {
   LegalDocType,
   LegalDocumentModal,
   loadStoredConsent,
+  saveConsent,
 } from './components/LegalAndCookies';
 
 export const App: React.FC = () => {
@@ -57,22 +58,18 @@ export const App: React.FC = () => {
       marketing,
       updatedAt: new Date().toISOString(),
     };
-    try {
-      window.localStorage.setItem('bioclinic_cookie_consent_v1', JSON.stringify(prefs));
-    } catch {
-      // Ignora erro de storage bloqueado
-    }
+    saveConsent(prefs);
     setCookieConsent(prefs);
     setShowCookieBanner(false);
     setCookieModalOpen(false);
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-ivory text-wine-800">
+    <div className="flex min-h-screen flex-col bg-alabaster text-ink">
       {/* Atalho de acessibilidade para leitores de tela e teclado */}
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-wine-800 focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-blush-50 focus:shadow-editorial"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-plum-800 focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-champagne-50 focus:shadow-atelier"
       >
         Pular para o conteúdo principal
       </a>
@@ -83,22 +80,22 @@ export const App: React.FC = () => {
         {/* 1. Início — Hero */}
         <HeroSection />
 
-        {/* 2. Serviços */}
+        {/* 2. Procedimentos */}
         <ServicesSection
           selectedServiceId={selectedServiceId}
           onSelectService={handleSelectServiceFromCatalog}
         />
 
-        {/* 3. Sobre a Clínica */}
+        {/* 3. Sobre a Dra. Mariana Harkbart & MH Clinic */}
         <AboutSection />
 
-        {/* 4. Antes e Depois */}
+        {/* 4. Resultados & Acompanhamento Individualizado */}
         <BeforeAfterSection />
 
         {/* 5. Avaliações */}
         <ReviewsSection />
 
-        {/* 6. Agendamento */}
+        {/* 6. Agendamento (fluxo 5 etapas preservado) */}
         <BookingSection
           preselectedService={selectedService}
           preselectNonce={preselectNonce}
@@ -121,7 +118,7 @@ export const App: React.FC = () => {
       {/* Botão flutuante oficial do WhatsApp */}
       <WhatsAppFloat elevatedAboveBanner={showCookieBanner} />
 
-      {/* Banner de Consentimento de Cookies (primeira visita) */}
+      {/* Banner de Consentimento de Cookies */}
       <CookieBanner
         visible={showCookieBanner}
         onAcceptAll={() => applyConsent(true, true)}

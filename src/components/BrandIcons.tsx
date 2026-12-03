@@ -5,7 +5,7 @@ interface IconProps {
 }
 
 /**
- * Ícone oficial da marca WhatsApp (silhueta clássica do telefone no símbolo oficial).
+ * Ícone oficial da marca WhatsApp.
  */
 export const WhatsAppIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
   <svg
@@ -61,6 +61,21 @@ export const InstagramIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) =>
     <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
     <circle cx="12" cy="12" r="4.2" />
     <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+/**
+ * Ícone oficial TikTok.
+ */
+export const TikTokIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.93a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2 6.34 6.34 0 0 0 9.49 21.5a6.34 6.34 0 0 0 6.33-6.34V8.81a8.27 8.27 0 0 0 4.84 1.56V6.92a4.85 4.85 0 0 1-1.07-.23Z" />
   </svg>
 );
 

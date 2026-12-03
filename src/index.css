@@ -6,18 +6,18 @@
   :root {
     color-scheme: only light !important;
     forced-color-adjust: none;
-    --bio-blush: #f7e4de;
-    --bio-blush-soft: #faf0ec;
-    --bio-blush-tint: #fdf8f6;
-    --bio-ivory: #fffdfb;
-    --bio-rosegold-light: #e4c2b4;
-    --bio-rosegold: #c79282;
-    --bio-rosegold-dark: #9e6657;
-    --bio-wine: #4a1010;
-    --bio-wine-hover: #5e1818;
-    --bio-wine-deep: #340a0a;
-    --header-offset: 64px;
-    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --mh-plum: #461e2a;
+    --mh-plum-deep: #31121c;
+    --mh-plum-hover: #5a2837;
+    --mh-champagne-light: #e7d0bc;
+    --mh-champagne: #c6a98b;
+    --mh-champagne-dark: #8f7154;
+    --mh-alabaster: #faf8f5;
+    --mh-silk: #f3ece4;
+    --mh-sand: #e8ddd1;
+    --mh-ink: #2e1820;
+    --header-offset: 68px;
+    --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
@@ -25,9 +25,9 @@
     forced-color-adjust: none;
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-offset);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: var(--bio-ivory);
-    color: var(--bio-wine);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--mh-alabaster);
+    color: var(--mh-ink);
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
@@ -36,29 +36,23 @@
     color-scheme: only light !important;
     forced-color-adjust: none;
     overflow-x: clip;
-    background-color: var(--bio-ivory);
-    color: var(--bio-wine);
+    background-color: var(--mh-alabaster);
+    color: var(--mh-ink);
   }
 
-  /* Bloqueio definitivo contra inversão automática de cores em desktops/notebooks com tema escuro */
   @media (prefers-color-scheme: dark) {
     :root,
     html,
     body {
       color-scheme: only light !important;
       forced-color-adjust: none;
-      --bio-blush: #f7e4de;
-      --bio-blush-soft: #faf0ec;
-      --bio-blush-tint: #fdf8f6;
-      --bio-ivory: #fffdfb;
-      --bio-rosegold-light: #e4c2b4;
-      --bio-rosegold: #c79282;
-      --bio-rosegold-dark: #9e6657;
-      --bio-wine: #4a1010;
-      --bio-wine-hover: #5e1818;
-      --bio-wine-deep: #340a0a;
-      background-color: #fffdfb !important;
-      color: #4a1010 !important;
+      --mh-plum: #461e2a;
+      --mh-plum-deep: #31121c;
+      --mh-alabaster: #faf8f5;
+      --mh-silk: #f3ece4;
+      --mh-ink: #2e1820;
+      background-color: #faf8f5 !important;
+      color: #2e1820 !important;
     }
   }
 
@@ -74,157 +68,193 @@
   h2,
   h3,
   h4 {
-    font-family: 'Playfair Display', Georgia, serif;
-    letter-spacing: -0.012em;
+    font-family: 'Gilda Display', Georgia, serif;
+    letter-spacing: -0.01em;
   }
 
   :focus-visible {
-    outline: 2px solid var(--bio-rosegold);
+    outline: 2px solid var(--mh-champagne);
     outline-offset: 3px;
   }
 }
 
 /* =========================================================
-   ACABAMENTOS ROSE GOLD & SUPERFÍCIES PADRONIZADAS
+   ACABAMENTOS METÁLICOS CHAMPAGNE & SUPERFÍCIES MH CLINIC
    ========================================================= */
-.rosegold-hairline {
+.champagne-hairline {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #e4c2b4 25%,
-    #c79282 50%,
-    #e4c2b4 75%,
+    #e7d0bc 22%,
+    #c6a98b 50%,
+    #e7d0bc 78%,
     transparent 100%
   );
 }
 
-.rosegold-border-ring {
-  background: linear-gradient(135deg, #e8c7ba 0%, #c79282 50%, #9e6657 100%);
+.champagne-ring {
+  background: linear-gradient(135deg, #f5ecdf 0%, #c6a98b 50%, #8f7154 100%);
 }
 
-.surface-blush-gradient {
-  background: linear-gradient(180deg, #fffdfb 0%, #faf0ec 50%, #f7e4de 100%);
+.surface-silk-editorial {
+  background: linear-gradient(180deg, #faf8f5 0%, #f3ece4 55%, #ede3d8 100%);
 }
 
-.surface-nude-radial {
+.surface-alabaster-glow {
   background:
-    radial-gradient(circle at 12% 16%, rgba(247, 228, 222, 0.78), transparent 52%),
-    radial-gradient(circle at 88% 84%, rgba(228, 194, 180, 0.36), transparent 48%),
-    #fffdfb;
+    radial-gradient(circle at 12% 14%, rgba(231, 208, 188, 0.32), transparent 46%),
+    radial-gradient(circle at 88% 86%, rgba(70, 30, 42, 0.05), transparent 44%),
+    #faf8f5;
+}
+
+.surface-plum-atelier {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(231, 208, 188, 0.14), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(198, 169, 139, 0.12), transparent 48%),
+    linear-gradient(135deg, #31121c 0%, #461e2a 56%, #3b1723 100%);
 }
 
 /* =========================================================
-   BOTÕES PREMIUM PADRONIZADOS
+   BOTÕES EXCLUSIVOS MH CLINIC
    ========================================================= */
-.btn-primary {
-  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full bg-wine-800 px-6 py-3 text-sm font-semibold tracking-wide text-blush-50 shadow-editorial transition-all duration-300;
-  transition-timing-function: var(--ease-luxury);
+.btn-plum {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full bg-plum-800 px-6 py-3 text-sm font-medium tracking-wide text-champagne-50 shadow-atelier transition-all duration-300;
+  transition-timing-function: var(--ease-atelier);
 }
 
-.btn-primary:hover {
-  @apply -translate-y-0.5 bg-wine-700 shadow-card-hover;
+.btn-plum:hover {
+  @apply -translate-y-0.5 bg-plum-700 shadow-card-mh-hover;
 }
 
-.btn-primary:active {
+.btn-plum:active {
   @apply translate-y-0 scale-[0.97];
 }
 
-.btn-secondary {
-  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full border border-rosegold/75 bg-ivory/90 px-6 py-3 text-sm font-semibold tracking-wide text-wine-800 backdrop-blur-sm transition-all duration-300;
-  transition-timing-function: var(--ease-luxury);
+.btn-champagne {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-200 px-6 py-3 text-sm font-semibold tracking-wide text-plum-900 shadow-soft-gold transition-all duration-300;
+  transition-timing-function: var(--ease-atelier);
 }
 
-.btn-secondary:hover {
-  @apply -translate-y-0.5 border-wine-800/45 bg-blush-200/80 shadow-soft-rose;
+.btn-champagne:hover {
+  @apply -translate-y-0.5 bg-champagne-100 shadow-atelier;
 }
 
-.btn-secondary:active {
+.btn-champagne:active {
+  @apply translate-y-0 scale-[0.97];
+}
+
+.btn-outline-plum {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full border border-champagne-400/80 bg-alabaster px-6 py-3 text-sm font-medium tracking-wide text-plum-800 transition-all duration-300;
+  transition-timing-function: var(--ease-atelier);
+}
+
+.btn-outline-plum:hover {
+  @apply -translate-y-0.5 border-plum-800/50 bg-silk shadow-soft-gold;
+}
+
+.btn-outline-plum:active {
+  @apply translate-y-0 scale-[0.97];
+}
+
+.btn-outline-champagne {
+  @apply relative inline-flex items-center justify-center gap-2.5 rounded-full border border-champagne-200/55 bg-plum-900/35 px-6 py-3 text-sm font-medium tracking-wide text-champagne-50 backdrop-blur-sm transition-all duration-300;
+  transition-timing-function: var(--ease-atelier);
+}
+
+.btn-outline-champagne:hover {
+  @apply -translate-y-0.5 border-champagne-200 bg-champagne-200/15 shadow-soft-gold;
+}
+
+.btn-outline-champagne:active {
   @apply translate-y-0 scale-[0.97];
 }
 
 /* =========================================================
-   NAVEGAÇÃO — LINHA ANIMADA ABAIXO DOS LINKS
+   NAVEGAÇÃO — LINHA CHAMPAGNE ANIMADA
    ========================================================= */
-.nav-link-item {
+.nav-mh-item {
   position: relative;
 }
 
-.nav-link-item::after {
+.nav-mh-item::after {
   content: '';
   position: absolute;
   left: 12px;
   right: 12px;
   bottom: 4px;
-  height: 2px;
+  height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #c79282, #4a1010);
+  background: linear-gradient(90deg, #c6a98b, #461e2a);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 280ms var(--ease-luxury);
+  transition: transform 280ms var(--ease-atelier);
 }
 
-.nav-link-item:hover::after,
-.nav-link-item[data-active='true']::after {
+.nav-mh-item:hover::after,
+.nav-mh-item[data-active='true']::after {
   transform: scaleX(1);
 }
 
 /* =========================================================
-   SEÇÃO SOBRE A CLÍNICA — CONTORNO ANIMADO NAS LATERAIS
+   MOLDURA EDITORIAL DA SEÇÃO SOBRE (CONTORNO LATERAL ANIMADO)
    ========================================================= */
-.about-photo-shell {
+.mh-editorial-frame {
   position: relative;
-  transition: transform 480ms var(--ease-luxury), box-shadow 480ms var(--ease-luxury);
+  transition: transform 480ms var(--ease-atelier), box-shadow 480ms var(--ease-atelier);
 }
 
-.about-photo-shell::before,
-.about-photo-shell::after {
+.mh-editorial-frame::before,
+.mh-editorial-frame::after {
   content: '';
   position: absolute;
-  top: 14%;
-  bottom: 14%;
-  width: 3px;
+  top: 12%;
+  bottom: 12%;
+  width: 2px;
   border-radius: 9999px;
-  background: linear-gradient(180deg, transparent 0%, #c79282 28%, #4a1010 50%, #c79282 72%, transparent 100%);
-  opacity: 0.72;
-  transition: top 460ms var(--ease-luxury), bottom 460ms var(--ease-luxury), opacity 420ms ease,
-    transform 460ms var(--ease-luxury);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #c6a98b 25%,
+    #461e2a 50%,
+    #c6a98b 75%,
+    transparent 100%
+  );
+  opacity: 0.75;
+  transition: top 460ms var(--ease-atelier), bottom 460ms var(--ease-atelier), opacity 400ms ease,
+    transform 460ms var(--ease-atelier);
   pointer-events: none;
 }
 
-.about-photo-shell::before {
+.mh-editorial-frame::before {
   left: -12px;
 }
 
-.about-photo-shell::after {
+.mh-editorial-frame::after {
   right: -12px;
 }
 
 @media (hover: hover) {
-  .about-photo-shell:hover {
-    transform: scale(1.028);
+  .mh-editorial-frame:hover {
+    transform: scale(1.02);
   }
 
-  .about-photo-shell:hover::before {
-    top: 3%;
-    bottom: 3%;
+  .mh-editorial-frame:hover::before {
+    top: 2%;
+    bottom: 2%;
     opacity: 1;
     transform: translateX(-4px);
   }
 
-  .about-photo-shell:hover::after {
-    top: 3%;
-    bottom: 3%;
+  .mh-editorial-frame:hover::after {
+    top: 2%;
+    bottom: 2%;
     opacity: 1;
     transform: translateX(4px);
   }
 }
 
-.about-photo-shell:active {
-  transform: scale(1.015);
-}
-
 /* =========================================================
-   CARROSSÉIS DE SERVIÇOS — SCROLLBAR LIMPA
+   SCROLLBAR LIMPA PARA CARROSSÉIS
    ========================================================= */
 .no-scrollbar {
   -ms-overflow-style: none;
@@ -241,7 +271,7 @@
 .reveal-item {
   transition-property: opacity, transform;
   transition-duration: 680ms;
-  transition-timing-function: var(--ease-luxury);
+  transition-timing-function: var(--ease-atelier);
   will-change: opacity, transform;
 }
 
@@ -274,7 +304,7 @@ html.js-reveal-ready .reveal-item[data-reveal='image']:not(.is-visible) {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-@keyframes bioFadeSlideIn {
+@keyframes mhFadeSlideIn {
   from {
     opacity: 0;
     transform: translate3d(0, 12px, 0);
@@ -286,10 +316,10 @@ html.js-reveal-ready .reveal-item[data-reveal='image']:not(.is-visible) {
 }
 
 .animate-step-in {
-  animation: bioFadeSlideIn 380ms var(--ease-luxury) both;
+  animation: mhFadeSlideIn 380ms var(--ease-atelier) both;
 }
 
-@keyframes bioSoftPulse {
+@keyframes mhSoftPulse {
   0%,
   100% {
     box-shadow: 0 10px 24px rgba(37, 211, 102, 0.34), 0 0 0 0 rgba(37, 211, 102, 0.34);
@@ -300,7 +330,7 @@ html.js-reveal-ready .reveal-item[data-reveal='image']:not(.is-visible) {
 }
 
 .whatsapp-float-pulse {
-  animation: bioSoftPulse 3.2s ease-in-out infinite;
+  animation: mhSoftPulse 3.2s ease-in-out infinite;
 }
 
 ::-webkit-scrollbar {
@@ -308,22 +338,19 @@ html.js-reveal-ready .reveal-item[data-reveal='image']:not(.is-visible) {
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf0ec;
+  background: #f3ece4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d7b2a6;
+  background: #c6a98b;
   border-radius: 9999px;
-  border: 2px solid #faf0ec;
+  border: 2px solid #f3ece4;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b87e6e;
+  background: #8f7154;
 }
 
-/* =========================================================
-   ACESSIBILIDADE: PREFERS-REDUCED-MOTION
-   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

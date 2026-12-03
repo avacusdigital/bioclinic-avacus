@@ -4,7 +4,6 @@ import {
   CalendarCheck2,
   ChevronLeft,
   ChevronRight,
-  Layers,
   Sparkles,
 } from 'lucide-react';
 import { SERVICES, ServiceCategory, ServiceItem } from '../config/clinic';
@@ -18,20 +17,22 @@ interface ServicesSectionProps {
 
 type FilterOption = 'all' | ServiceCategory;
 
-interface ServiceCarouselProps {
+interface CategoryCarouselProps {
+  indexBadge: string;
   title: string;
-  badge: string;
+  subtitle: string;
   items: ServiceItem[];
-  tone: 'facial' | 'corporal';
+  variant: 'light' | 'silk' | 'plum-accent';
   selectedServiceId: string;
   onCardAction: (service: ServiceItem) => void;
 }
 
-const ServiceCarousel: React.FC<ServiceCarouselProps> = ({
+const CategoryCarousel: React.FC<CategoryCarouselProps> = ({
+  indexBadge,
   title,
-  badge,
+  subtitle,
   items,
-  tone,
+  variant,
   selectedServiceId,
   onCardAction,
 }) => {
@@ -65,34 +66,34 @@ const ServiceCarousel: React.FC<ServiceCarouselProps> = ({
     });
   };
 
-  const isCorporal = tone === 'corporal';
+  const containerTone =
+    variant === 'silk'
+      ? 'border-champagne-400/35 bg-silk/80'
+      : variant === 'plum-accent'
+        ? 'border-plum-800/20 bg-gradient-to-br from-silk via-champagne-50 to-sand/65'
+        : 'border-champagne-300/45 bg-alabaster';
 
   return (
-    <div
-      className={`animate-step-in rounded-[2rem] border p-5 sm:p-7 ${
-        isCorporal
-          ? 'border-rosegold/35 bg-gradient-to-br from-blush-100 via-blush-200/75 to-blush-100'
-          : 'border-rosegold/25 bg-blush-50/75'
-      }`}
-    >
-      {/* Cabeçalho do Carrossel + Setas de Navegação */}
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-rosegold/25 pb-4">
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
-            {badge} · {items.length} procedimentos
+    <div className={`animate-step-in rounded-3xl border p-5 shadow-card-mh sm:p-7 ${containerTone}`}>
+      <div className="mb-5 flex flex-col justify-between gap-4 border-b border-champagne-400/30 pb-4 sm:flex-row sm:items-end">
+        <div className="min-w-0">
+          <span className="font-brand text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne-600">
+            {indexBadge} · {items.length}{' '}
+            {items.length === 1 ? 'procedimento' : 'procedimentos'}
           </span>
-          <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+          <h3 className="mt-1 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
             {title}
           </h3>
+          <p className="mt-1 text-xs text-ink/70 sm:text-[13px]">{subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => scrollTrack('prev')}
             disabled={!canScrollPrev}
             aria-label={`Voltar em ${title}`}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rosegold/45 bg-ivory text-wine-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-wine-800 hover:text-blush-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:bg-ivory disabled:hover:text-wine-800"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne-400/60 bg-alabaster text-plum-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-800 hover:text-champagne-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:bg-alabaster disabled:hover:text-plum-800"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -101,33 +102,37 @@ const ServiceCarousel: React.FC<ServiceCarouselProps> = ({
             onClick={() => scrollTrack('next')}
             disabled={!canScrollNext}
             aria-label={`Avançar em ${title}`}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rosegold/45 bg-ivory text-wine-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-wine-800 hover:text-blush-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:bg-ivory disabled:hover:text-wine-800"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne-400/60 bg-alabaster text-plum-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-plum-800 hover:text-champagne-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 disabled:hover:bg-alabaster disabled:hover:text-plum-800"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Trilho horizontal com scroll-snap e toque nativo */}
+      {/* Trilho Horizontal */}
       <div
         ref={trackRef}
         onScroll={updateScrollState}
         role="region"
-        aria-label={`Carrossel de ${title}`}
+        aria-label={`Lista de ${title}`}
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 sm:gap-5"
       >
-        {items.map((service) => {
+        {items.map((service, idx) => {
           const isSelected = selectedServiceId === service.id;
           return (
             <article
               key={service.id}
-              className={`group flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border bg-ivory transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover sm:w-[47%] lg:w-[31.8%] ${
+              className={`group flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border bg-alabaster transition-all duration-300 hover:-translate-y-1 hover:shadow-card-mh-hover ${
+                items.length <= 2
+                  ? 'w-[84%] sm:w-[48%] lg:w-[48.8%]'
+                  : 'w-[84%] sm:w-[47%] lg:w-[31.8%]'
+              } ${
                 isSelected
-                  ? 'border-wine-800/65 ring-2 ring-rosegold/45 shadow-soft-rose'
-                  : 'border-rosegold/25 shadow-card'
+                  ? 'border-plum-800 ring-2 ring-champagne-400/65 shadow-soft-gold'
+                  : 'border-champagne-300/50 shadow-card-mh'
               }`}
             >
-              <div className="relative overflow-hidden bg-blush-100">
+              <div className="relative overflow-hidden bg-silk">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
@@ -136,40 +141,36 @@ const ServiceCarousel: React.FC<ServiceCarouselProps> = ({
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span
-                  className={`absolute left-3.5 top-3.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm ${
-                    isCorporal
-                      ? 'bg-wine-800/90 text-blush-50'
-                      : 'bg-ivory/90 text-wine-800'
-                  }`}
-                >
-                  {isCorporal ? 'Corporal' : 'Facial'}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum-950/30 via-transparent to-transparent"
+                />
+                <span className="absolute left-3.5 top-3.5 rounded-full border border-champagne-200/40 bg-plum-900/80 px-3 py-1 font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-100 backdrop-blur-sm">
+                  0{idx + 1} · {service.categoryLabel}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <h4 className="font-serif text-xl font-semibold leading-snug text-wine-800">
+                <h4 className="font-display text-xl font-normal leading-snug text-plum-800">
                   {service.name}
                 </h4>
-                <p className="mt-2 flex-1 text-[13px] leading-relaxed text-wine-800/75">
+                <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink/75">
                   {service.shortDescription}
                 </p>
 
-                <div className="mt-4 border-t border-rosegold/20 pt-3.5">
+                <div className="mt-4 border-t border-champagne-300/35 pt-3.5">
                   <button
                     type="button"
                     onClick={() => onCardAction(service)}
-                    className={`inline-flex w-full items-center justify-between rounded-full px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.13em] transition-all duration-300 active:scale-[0.98] ${
+                    className={`inline-flex w-full items-center justify-between rounded-full px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 active:scale-[0.98] ${
                       isSelected
-                        ? 'bg-wine-800 text-blush-50 shadow-sm'
-                        : isCorporal
-                          ? 'bg-blush-200/85 text-wine-800 hover:bg-wine-800 hover:text-blush-50'
-                          : 'bg-blush-100 text-wine-800 hover:bg-wine-800 hover:text-blush-50'
+                        ? 'bg-plum-800 text-champagne-50 shadow-sm'
+                        : 'border border-champagne-400/55 bg-silk/80 text-plum-800 hover:border-plum-800 hover:bg-plum-800 hover:text-champagne-50'
                     }`}
                   >
                     <span className="inline-flex items-center gap-2">
                       <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      {isSelected ? 'Selecionado' : 'Agendar procedimento'}
+                      {isSelected ? 'Selecionado no agendamento' : 'Agendar procedimento'}
                     </span>
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -183,16 +184,16 @@ const ServiceCarousel: React.FC<ServiceCarouselProps> = ({
         })}
       </div>
 
-      {/* Barra discreta de progresso horizontal */}
+      {/* Barra de progresso discreta */}
       <div className="mt-4 flex items-center justify-between gap-4">
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-rosegold/20">
+        <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-champagne-300/35">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-rosegold to-wine-800 transition-all duration-300"
-            style={{ width: `${Math.max(18, scrollProgress)}%` }}
+            className="h-full rounded-full bg-gradient-to-r from-champagne-500 to-plum-800 transition-all duration-300"
+            style={{ width: `${Math.max(22, scrollProgress)}%` }}
           />
         </div>
-        <span className="text-[11px] font-medium text-wine-800/60 sm:hidden">
-          Deslize para ver mais
+        <span className="text-[11px] font-medium text-ink/55 sm:hidden">
+          Deslize para explorar
         </span>
       </div>
     </div>
@@ -205,78 +206,66 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 }) => {
   const [filter, setFilter] = useState<FilterOption>('all');
 
-  const facialServices = SERVICES.filter((s) => s.category === 'facial');
-  const corporalServices = SERVICES.filter((s) => s.category === 'corporal');
+  const harmonizacaoServices = SERVICES.filter((s) => s.category === 'harmonizacao');
+  const rejuvenescimentoServices = SERVICES.filter((s) => s.category === 'rejuvenescimento');
+  const corporalIntegrativaServices = SERVICES.filter((s) => s.category === 'corporal-integrativa');
 
-  const showFacial = filter === 'all' || filter === 'facial';
-  const showCorporal = filter === 'all' || filter === 'corporal';
+  const showHarmonizacao = filter === 'all' || filter === 'harmonizacao';
+  const showRejuvenescimento = filter === 'all' || filter === 'rejuvenescimento';
+  const showCorporal = filter === 'all' || filter === 'corporal-integrativa';
 
   const handleCardAction = (service: ServiceItem) => {
     onSelectService(service);
     scrollToSectionId('agendamento');
   };
 
-  const filterItems: Array<{
-    key: FilterOption;
-    label: string;
-    count: number;
-    description: string;
-  }> = [
+  const filterTabs: Array<{ key: FilterOption; label: string; count: number }> = [
+    { key: 'all', label: 'Todos', count: SERVICES.length },
+    { key: 'harmonizacao', label: 'Harmonização Facial', count: harmonizacaoServices.length },
+    { key: 'rejuvenescimento', label: 'Rejuvenescimento & Pele', count: rejuvenescimentoServices.length },
     {
-      key: 'all',
-      label: 'Todos os procedimentos',
-      count: SERVICES.length,
-      description: 'Faciais e corporais',
-    },
-    {
-      key: 'facial',
-      label: 'Procedimentos Faciais',
-      count: facialServices.length,
-      description: 'Cuidado e harmonização',
-    },
-    {
-      key: 'corporal',
-      label: 'Procedimentos Corporais',
-      count: corporalServices.length,
-      description: 'Estética corporal',
+      key: 'corporal-integrativa',
+      label: 'Corporal & Saúde Integrativa',
+      count: corporalIntegrativaServices.length,
     },
   ];
 
   return (
     <section
-      id="servicos"
-      aria-labelledby="servicos-heading"
-      className="relative scroll-mt-16 bg-ivory py-10 sm:py-12 lg:py-14"
+      id="procedimentos"
+      aria-labelledby="procedimentos-heading"
+      className="surface-alabaster-glow relative scroll-mt-[68px] py-12 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho + Novo Sistema Profissional de Filtros */}
+        {/* Cabeçalho Editorial */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal direction="left">
-            <div className="max-w-xl">
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-rosegold-dark">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 font-brand text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne-600">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Serviços BioClinic</span>
+                <span>Portfólio Clínico · MH Clinic</span>
               </span>
               <h2
-                id="servicos-heading"
-                className="mt-1.5 font-serif text-3xl font-semibold text-wine-800 sm:text-4xl lg:text-[2.6rem]"
+                id="procedimentos-heading"
+                className="mt-1.5 font-display text-3xl font-normal text-plum-800 sm:text-4xl lg:text-[2.75rem]"
               >
-                Nossos procedimentos
+                Procedimentos e Cuidados
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-wine-800/75 sm:text-base">
-                Procedimentos faciais e corporais conduzidos com atenção.
+              <p className="mt-2 text-sm leading-relaxed text-ink/75 sm:text-base">
+                Cuidados em harmonização facial, rejuvenescimento facial e corporal e saúde
+                integrativa, sempre planejados após avaliação presencial individual.
               </p>
             </div>
           </Reveal>
 
-          {/* Barra de Filtros Profissional */}
-          <Reveal direction="right" delayMs={80}>
+          {/* Filtros de Categoria */}
+          <Reveal direction="right" delayMs={70}>
             <div
               role="group"
-              aria-label="Filtrar categoria de procedimentos"
-              className="grid grid-cols-1 gap-2 rounded-2xl border border-rosegold/30 bg-blush-50 p-1.5 shadow-sm sm:inline-grid sm:grid-cols-3"
+              aria-label="Filtrar procedimentos por área"
+              className="flex flex-wrap gap-2"
             >
-              {filterItems.map((tab) => {
+              {filterTabs.map((tab) => {
                 const active = filter === tab.key;
                 return (
                   <button
@@ -284,28 +273,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilter(tab.key)}
-                    className={`group flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 text-left transition-all duration-300 ${
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-300 ${
                       active
-                        ? 'bg-wine-800 text-blush-50 shadow-soft-rose'
-                        : 'bg-transparent text-wine-800 hover:bg-blush-200/70'
+                        ? 'border-plum-800 bg-plum-800 text-champagne-50 shadow-soft-gold'
+                        : 'border-champagne-400/55 bg-alabaster text-plum-800 hover:border-plum-800/45 hover:bg-silk'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
-                      <Layers
-                        className={`h-3.5 w-3.5 shrink-0 ${
-                          active ? 'text-rosegold-light' : 'text-rosegold-dark'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-semibold leading-tight sm:text-[13px]">
-                        {tab.label}
-                      </span>
-                    </span>
+                    <span>{tab.label}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                         active
-                          ? 'bg-ivory/15 text-blush-100'
-                          : 'bg-blush-200/90 text-wine-800'
+                          ? 'bg-champagne-200/20 text-champagne-100'
+                          : 'bg-silk text-champagne-700'
                       }`}
                     >
                       {tab.count}
@@ -317,27 +296,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </Reveal>
         </div>
 
-        {/* Dois Carrosséis Independentes */}
-        <div className="mt-7 space-y-6">
-          {showFacial && (
-            <ServiceCarousel
-              key="carousel-facial"
-              title="Procedimentos Faciais"
-              badge="Categoria 01 · Facial"
-              items={facialServices}
-              tone="facial"
+        {/* Categorias de Procedimentos */}
+        <div className="mt-8 space-y-6">
+          {showHarmonizacao && (
+            <CategoryCarousel
+              key="cat-harmonizacao"
+              indexBadge="Área 01"
+              title="Harmonização Facial"
+              subtitle="Equilíbrio de proporções, contornos faciais e suavização de linhas periorais."
+              items={harmonizacaoServices}
+              variant="light"
+              selectedServiceId={selectedServiceId}
+              onCardAction={handleCardAction}
+            />
+          )}
+
+          {showRejuvenescimento && (
+            <CategoryCarousel
+              key="cat-rejuvenescimento"
+              indexBadge="Área 02"
+              title="Rejuvenescimento & Qualidade da Pele"
+              subtitle="Cuidados voltados à face, ao pescoço, ao estímulo de colágeno e à sustentação."
+              items={rejuvenescimentoServices}
+              variant="silk"
               selectedServiceId={selectedServiceId}
               onCardAction={handleCardAction}
             />
           )}
 
           {showCorporal && (
-            <ServiceCarousel
-              key="carousel-corporal"
-              title="Procedimentos Corporais"
-              badge="Categoria 02 · Corporal"
-              items={corporalServices}
-              tone="corporal"
+            <CategoryCarousel
+              key="cat-corporal-integrativa"
+              indexBadge="Área 03"
+              title="Corporal & Saúde Integrativa"
+              subtitle="Tratamentos estéticos corporais e abordagem integrada de cuidados faciais e corporais."
+              items={corporalIntegrativaServices}
+              variant="plum-accent"
               selectedServiceId={selectedServiceId}
               onCardAction={handleCardAction}
             />

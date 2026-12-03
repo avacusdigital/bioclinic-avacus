@@ -89,7 +89,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     return { year: now.getFullYear(), month: now.getMonth() };
   });
 
-  // 6.4. Reaproveitamento automático dos dados pessoais salvos no navegador
+  // Reaproveitamento automático dos dados pessoais salvos no navegador
   useEffect(() => {
     const saved = loadSavedPersonalData();
     if (saved) {
@@ -170,8 +170,23 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     }
   }, [dateIso, daySlotOptions, useCustomTime]);
 
-  const facialServices = useMemo(() => SERVICES.filter((s) => s.category === 'facial'), []);
-  const corporalServices = useMemo(() => SERVICES.filter((s) => s.category === 'corporal'), []);
+  const serviceGroups = useMemo(
+    () => [
+      {
+        title: 'Harmonização Facial',
+        items: SERVICES.filter((s) => s.category === 'harmonizacao'),
+      },
+      {
+        title: 'Rejuvenescimento & Pele',
+        items: SERVICES.filter((s) => s.category === 'rejuvenescimento'),
+      },
+      {
+        title: 'Corporal & Saúde Integrativa',
+        items: SERVICES.filter((s) => s.category === 'corporal-integrativa'),
+      },
+    ],
+    [],
+  );
 
   const calendarCells = useMemo(() => {
     const firstDay = new Date(calendarMonth.year, calendarMonth.month, 1);
@@ -433,7 +448,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  // 6.7. Divisão oficial nos 4 turnos: Manhã, Tarde, Final da tarde, Noite
+  // Divisão oficial nos 4 turnos: Manhã, Tarde, Final da tarde, Noite
   const groupedSlots = useMemo(() => {
     const morning: TimeSlotOption[] = [];
     const afternoon: TimeSlotOption[] = [];
@@ -462,33 +477,34 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     <section
       id="agendamento"
       aria-labelledby="agendamento-heading"
-      className="relative scroll-mt-16 overflow-hidden surface-nude-radial py-10 sm:py-12 lg:py-14"
+      className="surface-alabaster-glow relative scroll-mt-[68px] overflow-hidden py-12 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* 6.1. Apresentação */}
+        {/* Cabeçalho */}
         <div className="mx-auto max-w-2xl text-center">
           <Reveal direction="up">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-rosegold-dark">
-              Reserve seu momento
+            <span className="font-brand text-[11px] font-semibold uppercase tracking-[0.26em] text-champagne-600">
+              Solicitação de Atendimento · {CLINIC_CONFIG.shortBrand}
             </span>
             <h2
               id="agendamento-heading"
-              className="mt-1 font-serif text-3xl font-semibold text-wine-800 sm:text-4xl lg:text-[2.6rem]"
+              className="mt-1.5 font-display text-3xl font-normal text-plum-800 sm:text-4xl lg:text-[2.75rem]"
             >
               Agendamento
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-wine-800/75">
-              Preencha as etapas abaixo para montar sua solicitação de agendamento e envie
-              diretamente ao nosso WhatsApp.
+            <p className="mt-2 text-sm leading-relaxed text-ink/75">
+              Preencha as etapas abaixo para montar sua solicitação de agendamento com a{' '}
+              {CLINIC_CONFIG.professional.name} e encaminhe diretamente ao WhatsApp oficial da
+              clínica.
             </p>
           </Reveal>
         </div>
 
-        {/* Container interativo refinado */}
+        {/* Container interativo de 5 Etapas */}
         <Reveal direction="up" delayMs={80}>
-          <div className="mt-7 overflow-hidden rounded-[2rem] border border-rosegold/40 bg-ivory shadow-editorial">
+          <div className="mt-8 overflow-hidden rounded-[2rem] border border-champagne-400/45 bg-alabaster shadow-atelier">
             {/* Cabeçalho de 5 Etapas */}
-            <div className="border-b border-rosegold/25 bg-gradient-to-r from-blush-50 via-blush-100/75 to-blush-50 px-4 py-4 sm:px-8">
+            <div className="border-b border-champagne-300/35 bg-gradient-to-r from-silk via-champagne-50 to-silk px-4 py-4 sm:px-8">
               <ol aria-label="Etapas do agendamento" className="grid grid-cols-5 gap-2 sm:gap-4">
                 {STEPS.map((s) => {
                   const isCurrent = step === s.number;
@@ -504,10 +520,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         <span
                           className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-all duration-300 sm:h-10 sm:w-10 sm:text-sm ${
                             isCurrent
-                              ? 'scale-105 bg-wine-800 text-blush-50 shadow-soft-rose ring-4 ring-blush-200'
+                              ? 'scale-105 bg-plum-800 text-champagne-50 shadow-soft-gold ring-4 ring-champagne-200'
                               : isCompleted
-                                ? 'bg-rosegold text-ivory shadow-sm group-hover:scale-105'
-                                : 'border border-rosegold/45 bg-ivory text-wine-800/60 group-hover:border-wine-800/45 group-hover:bg-blush-100'
+                                ? 'bg-champagne-500 text-alabaster shadow-sm group-hover:scale-105'
+                                : 'border border-champagne-400/60 bg-alabaster text-plum-800/60 group-hover:border-plum-800/50 group-hover:bg-silk'
                           }`}
                         >
                           {isCompleted ? <Check className="h-4 w-4" /> : s.number}
@@ -515,10 +531,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         <span
                           className={`text-center text-[10px] font-medium tracking-wide transition-colors sm:text-xs ${
                             isCurrent
-                              ? 'font-semibold text-wine-800'
+                              ? 'font-semibold text-plum-800'
                               : isCompleted
-                                ? 'text-rosegold-dark'
-                                : 'text-wine-800/55'
+                                ? 'text-champagne-700'
+                                : 'text-ink/55'
                           }`}
                         >
                           {s.title}
@@ -529,9 +545,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 })}
               </ol>
 
-              <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-blush-200">
+              <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-sand">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-rosegold via-rosegold-dark to-wine-800 transition-all duration-500 ease-out"
+                  className="h-full rounded-full bg-gradient-to-r from-champagne-400 via-champagne-600 to-plum-800 transition-all duration-500 ease-out"
                   style={{ width: `${(step / STEPS.length) * 100}%` }}
                 />
               </div>
@@ -539,16 +555,16 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
             {/* Banner de pré-seleção */}
             {preselectNotice && (
-              <div className="animate-step-in flex items-center justify-between gap-3 border-b border-rosegold/25 bg-blush-200/75 px-5 py-2.5 text-xs font-medium text-wine-800 sm:px-8">
+              <div className="animate-step-in flex items-center justify-between gap-3 border-b border-champagne-300/35 bg-champagne-100/80 px-5 py-2.5 text-xs font-medium text-plum-800 sm:px-8">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 shrink-0 text-wine-700" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-plum-700" aria-hidden="true" />
                   <span>{preselectNotice}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPreselectNotice('')}
                   aria-label="Fechar aviso"
-                  className="rounded-full p-1 text-wine-800/70 transition-colors hover:bg-ivory/70"
+                  className="rounded-full p-1 text-plum-800/70 transition-colors hover:bg-alabaster/70"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -562,23 +578,23 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 <div key="step-1" className="animate-step-in">
                   <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+                      <p className="font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
                         Etapa 01 de 05
                       </p>
-                      <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+                      <h3 className="mt-0.5 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
                         Seus dados pessoais
                       </h3>
                     </div>
                     {selectedService && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-rosegold/40 bg-blush-100 px-3 py-1 text-[11px] font-semibold text-wine-800">
-                        <Sparkles className="h-3 w-3 text-rosegold-dark" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne-400/50 bg-silk px-3 py-1 text-[11px] font-semibold text-plum-800">
+                        <Sparkles className="h-3 w-3 text-champagne-600" aria-hidden="true" />
                         {selectedService.name}
                       </span>
                     )}
                   </div>
 
                   {restoredPersonalData && (
-                    <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-rosegold/30 bg-blush-100/75 px-4 py-2.5 text-xs text-wine-800/85">
+                    <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-champagne-400/40 bg-silk/85 px-4 py-2.5 text-xs text-ink/85">
                       <span>
                         Seus dados preenchidos anteriormente foram recuperados automaticamente neste
                         navegador. Você pode editá-los normalmente.
@@ -587,7 +603,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         type="button"
                         onClick={() => setRestoredPersonalData(false)}
                         aria-label="Dispensar aviso"
-                        className="shrink-0 rounded-full p-1 text-wine-800/60 hover:bg-ivory/70"
+                        className="shrink-0 rounded-full p-1 text-ink/60 hover:bg-alabaster/70"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -598,13 +614,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="booking-name"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-wine-800"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-plum-800"
                       >
                         Nome *
                       </label>
                       <div className="relative">
                         <User
-                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-rosegold-dark"
+                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-champagne-600"
                           aria-hidden="true"
                         />
                         <input
@@ -618,15 +634,15 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           }}
                           placeholder="Digite seu nome completo"
                           aria-invalid={Boolean(errors.name)}
-                          className={`w-full rounded-2xl border bg-blush-50/75 py-3 pl-11 pr-4 text-sm text-wine-800 placeholder:text-wine-800/40 transition-all duration-200 focus:bg-ivory focus:outline-none focus:ring-2 ${
+                          className={`w-full rounded-2xl border bg-silk/65 py-3 pl-11 pr-4 text-sm text-plum-900 placeholder:text-ink/40 transition-all duration-200 focus:bg-alabaster focus:outline-none focus:ring-2 ${
                             errors.name
-                              ? 'border-wine-600 focus:ring-wine-100'
-                              : 'border-rosegold/40 focus:border-wine-800/50 focus:ring-blush-200'
+                              ? 'border-plum-600 focus:ring-plum-100'
+                              : 'border-champagne-400/50 focus:border-plum-800/55 focus:ring-champagne-200'
                           }`}
                         />
                       </div>
                       {errors.name && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-wine-700">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-plum-700">
                           <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           {errors.name}
                         </p>
@@ -636,13 +652,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <div>
                       <label
                         htmlFor="booking-email"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-wine-800"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-plum-800"
                       >
                         E-mail *
                       </label>
                       <div className="relative">
                         <Mail
-                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-rosegold-dark"
+                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-champagne-600"
                           aria-hidden="true"
                         />
                         <input
@@ -656,15 +672,15 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           }}
                           placeholder="seuemail@exemplo.com"
                           aria-invalid={Boolean(errors.email)}
-                          className={`w-full rounded-2xl border bg-blush-50/75 py-3 pl-11 pr-4 text-sm text-wine-800 placeholder:text-wine-800/40 transition-all duration-200 focus:bg-ivory focus:outline-none focus:ring-2 ${
+                          className={`w-full rounded-2xl border bg-silk/65 py-3 pl-11 pr-4 text-sm text-plum-900 placeholder:text-ink/40 transition-all duration-200 focus:bg-alabaster focus:outline-none focus:ring-2 ${
                             errors.email
-                              ? 'border-wine-600 focus:ring-wine-100'
-                              : 'border-rosegold/40 focus:border-wine-800/50 focus:ring-blush-200'
+                              ? 'border-plum-600 focus:ring-plum-100'
+                              : 'border-champagne-400/50 focus:border-plum-800/55 focus:ring-champagne-200'
                           }`}
                         />
                       </div>
                       {errors.email && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-wine-700">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-plum-700">
                           <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           {errors.email}
                         </p>
@@ -674,13 +690,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                     <div>
                       <label
                         htmlFor="booking-phone"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-wine-800"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-plum-800"
                       >
                         Telefone *
                       </label>
                       <div className="relative">
                         <Phone
-                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-rosegold-dark"
+                          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-champagne-600"
                           aria-hidden="true"
                         />
                         <input
@@ -693,17 +709,17 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                             setPhone(formatBrazilPhone(e.target.value));
                             if (errors.phone) setErrors((p) => ({ ...p, phone: '' }));
                           }}
-                          placeholder="(98) 99999-9999"
+                          placeholder="(77) 99999-9999"
                           aria-invalid={Boolean(errors.phone)}
-                          className={`w-full rounded-2xl border bg-blush-50/75 py-3 pl-11 pr-4 text-sm text-wine-800 placeholder:text-wine-800/40 transition-all duration-200 focus:bg-ivory focus:outline-none focus:ring-2 ${
+                          className={`w-full rounded-2xl border bg-silk/65 py-3 pl-11 pr-4 text-sm text-plum-900 placeholder:text-ink/40 transition-all duration-200 focus:bg-alabaster focus:outline-none focus:ring-2 ${
                             errors.phone
-                              ? 'border-wine-600 focus:ring-wine-100'
-                              : 'border-rosegold/40 focus:border-wine-800/50 focus:ring-blush-200'
+                              ? 'border-plum-600 focus:ring-plum-100'
+                              : 'border-champagne-400/50 focus:border-plum-800/55 focus:ring-champagne-200'
                           }`}
                         />
                       </div>
                       {errors.phone && (
-                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-wine-700">
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-plum-700">
                           <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           {errors.phone}
                         </p>
@@ -717,89 +733,58 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               {step === 2 && (
                 <div key="step-2" className="animate-step-in">
                   <div className="mb-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+                    <p className="font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
                       Etapa 02 de 05
                     </p>
-                    <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+                    <h3 className="mt-0.5 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
                       Escolha o procedimento
                     </h3>
                   </div>
 
                   {errors.service && (
-                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-wine-600/40 bg-wine-50 px-4 py-3 text-xs font-medium text-wine-800">
+                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-plum-600/40 bg-plum-50 px-4 py-3 text-xs font-medium text-plum-800">
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {errors.service}
                     </div>
                   )}
 
-                  <div>
-                    <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-dark">
-                      Procedimentos Faciais
-                    </p>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                      {facialServices.map((item) => {
-                        const selected = serviceId === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => handleSelectProcedure(item)}
-                            aria-pressed={selected}
-                            className={`group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 active:scale-[0.98] ${
-                              selected
-                                ? 'scale-[1.015] border-wine-800 bg-wine-800 text-blush-50 shadow-soft-rose ring-2 ring-rosegold/40'
-                                : 'border-rosegold/35 bg-blush-50/80 text-wine-800 hover:-translate-y-0.5 hover:border-wine-800/45 hover:bg-blush-100'
-                            }`}
-                          >
-                            <span className="text-sm font-medium leading-snug">{item.name}</span>
-                            <span
-                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                                selected
-                                  ? 'scale-110 border-blush-200 bg-blush-200 text-wine-800'
-                                  : 'border-rosegold/55 bg-ivory group-hover:border-wine-800/40'
-                              }`}
-                            >
-                              {selected && <Check className="h-3 w-3" />}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="mt-5">
-                    <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-dark">
-                      Procedimentos Corporais
-                    </p>
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                      {corporalServices.map((item) => {
-                        const selected = serviceId === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => handleSelectProcedure(item)}
-                            aria-pressed={selected}
-                            className={`group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 active:scale-[0.98] ${
-                              selected
-                                ? 'scale-[1.015] border-wine-800 bg-wine-800 text-blush-50 shadow-soft-rose ring-2 ring-rosegold/40'
-                                : 'border-rosegold/35 bg-blush-100/75 text-wine-800 hover:-translate-y-0.5 hover:border-wine-800/45 hover:bg-blush-200/75'
-                            }`}
-                          >
-                            <span className="text-sm font-medium leading-snug">{item.name}</span>
-                            <span
-                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                                selected
-                                  ? 'scale-110 border-blush-200 bg-blush-200 text-wine-800'
-                                  : 'border-rosegold/55 bg-ivory group-hover:border-wine-800/40'
-                              }`}
-                            >
-                              {selected && <Check className="h-3 w-3" />}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="space-y-5">
+                    {serviceGroups.map((group) => (
+                      <div key={group.title}>
+                        <p className="mb-2.5 font-brand text-xs font-semibold uppercase tracking-[0.2em] text-champagne-600">
+                          {group.title}
+                        </p>
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                          {group.items.map((item) => {
+                            const selected = serviceId === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => handleSelectProcedure(item)}
+                                aria-pressed={selected}
+                                className={`group flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 active:scale-[0.98] ${
+                                  selected
+                                    ? 'scale-[1.015] border-plum-800 bg-plum-800 text-champagne-50 shadow-soft-gold ring-2 ring-champagne-400/50'
+                                    : 'border-champagne-400/45 bg-silk/70 text-plum-800 hover:-translate-y-0.5 hover:border-plum-800/45 hover:bg-sand/70'
+                                }`}
+                              >
+                                <span className="text-sm font-medium leading-snug">{item.name}</span>
+                                <span
+                                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                                    selected
+                                      ? 'scale-110 border-champagne-200 bg-champagne-200 text-plum-900'
+                                      : 'border-champagne-500/60 bg-alabaster group-hover:border-plum-800/45'
+                                  }`}
+                                >
+                                  {selected && <Check className="h-3 w-3" />}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -808,35 +793,35 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               {step === 3 && (
                 <div key="step-3" className="animate-step-in">
                   <div className="mb-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+                    <p className="font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
                       Etapa 03 de 05
                     </p>
-                    <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+                    <h3 className="mt-0.5 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
                       Selecione a data
                     </h3>
                   </div>
 
                   {errors.date && (
-                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-wine-600/40 bg-wine-50 px-4 py-3 text-xs font-medium text-wine-800">
+                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-plum-600/40 bg-plum-50 px-4 py-3 text-xs font-medium text-plum-800">
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {errors.date}
                     </div>
                   )}
 
                   <div className="grid gap-5 lg:grid-cols-12">
-                    <div className="rounded-3xl border border-rosegold/35 bg-blush-50/75 p-4 sm:p-5 lg:col-span-8">
+                    <div className="rounded-3xl border border-champagne-400/45 bg-silk/65 p-4 sm:p-5 lg:col-span-8">
                       <div className="mb-4 flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => shiftMonth(-1)}
                           disabled={!canGoPrevMonth}
                           aria-label="Mês anterior"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rosegold/40 bg-ivory text-wine-800 transition-all hover:bg-blush-200/80 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-champagne-400/50 bg-alabaster text-plum-800 transition-all hover:bg-sand active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
                         >
                           <ChevronLeft className="h-4 w-4" />
                         </button>
 
-                        <h4 className="font-serif text-xl font-semibold text-wine-800 sm:text-2xl">
+                        <h4 className="font-display text-xl text-plum-800 sm:text-2xl">
                           {monthLabel}
                         </h4>
 
@@ -845,7 +830,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           onClick={() => shiftMonth(1)}
                           disabled={!canGoNextMonth}
                           aria-label="Próximo mês"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rosegold/40 bg-ivory text-wine-800 transition-all hover:bg-blush-200/80 active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-champagne-400/50 bg-alabaster text-plum-800 transition-all hover:bg-sand active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
                         >
                           <ChevronRight className="h-4 w-4" />
                         </button>
@@ -856,7 +841,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           <div
                             key={wd}
                             className={`py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                              idx === 0 ? 'text-red-700/85' : 'text-wine-800/70'
+                              idx === 0 ? 'text-red-700/85' : 'text-ink/70'
                             }`}
                           >
                             {wd}
@@ -895,12 +880,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                               aria-pressed={isSelected}
                               className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl text-sm font-medium transition-all duration-200 ${
                                 isSelected
-                                  ? 'scale-105 bg-wine-800 font-semibold text-blush-50 shadow-soft-rose ring-2 ring-rosegold'
+                                  ? 'scale-105 bg-plum-800 font-semibold text-champagne-50 shadow-soft-gold ring-2 ring-champagne-400'
                                   : sunday
                                     ? 'cursor-not-allowed border border-red-200 bg-red-50/90 text-red-500/85'
                                     : !selectable
-                                      ? 'cursor-not-allowed bg-blush-100/45 text-wine-800/25'
-                                      : 'border border-rosegold/30 bg-ivory text-wine-800 hover:-translate-y-0.5 hover:border-wine-800/45 hover:bg-blush-200/80 active:scale-95'
+                                      ? 'cursor-not-allowed bg-sand/45 text-ink/25'
+                                      : 'border border-champagne-400/40 bg-alabaster text-plum-800 hover:-translate-y-0.5 hover:border-plum-800/45 hover:bg-champagne-100 active:scale-95'
                               }`}
                             >
                               <span>{cell.date.getDate()}</span>
@@ -910,7 +895,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                               {isToday && !isSelected && selectable && (
                                 <span
                                   aria-hidden="true"
-                                  className="absolute bottom-1.5 h-1 w-1 rounded-full bg-rosegold-dark"
+                                  className="absolute bottom-1.5 h-1 w-1 rounded-full bg-champagne-600"
                                 />
                               )}
                             </button>
@@ -918,13 +903,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         })}
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-rosegold/20 pt-3.5 text-[11px] text-wine-800/75">
+                      <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-champagne-300/35 pt-3.5 text-[11px] text-ink/75">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-3 w-3 rounded-full bg-wine-800" />
+                          <span className="h-3 w-3 rounded-full bg-plum-800" />
                           Selecionada
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-3 w-3 rounded-full border border-rosegold/45 bg-ivory" />
+                          <span className="h-3 w-3 rounded-full border border-champagne-400/60 bg-alabaster" />
                           Disponível
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-red-700">
@@ -936,43 +921,31 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex flex-col justify-between gap-4 rounded-3xl border border-rosegold/30 bg-blush-100/65 p-5 lg:col-span-4">
+                    <div className="flex flex-col justify-between gap-4 rounded-3xl border border-champagne-400/40 bg-silk p-5 lg:col-span-4">
                       <div>
-                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                        <div className="flex items-center gap-2 font-brand text-xs font-semibold uppercase tracking-[0.18em] text-champagne-600">
                           <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                          <span>Funcionamento</span>
+                          <span>Atendimento</span>
                         </div>
-                        <ul className="mt-3.5 space-y-2.5 text-sm">
-                          {CLINIC_CONFIG.schedule.summaryLines.map((line) => (
-                            <li
-                              key={line.days}
-                              className="flex items-center justify-between border-b border-rosegold/20 pb-2 last:border-none"
-                            >
-                              <span className="font-medium text-wine-800">{line.days}</span>
-                              <span
-                                className={
-                                  line.hours === 'Fechado'
-                                    ? 'font-semibold text-red-700'
-                                    : 'text-wine-800/80'
-                                }
-                              >
-                                {line.hours}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
+                        <p className="mt-3 text-sm leading-relaxed text-ink/80">
+                          {CLINIC_CONFIG.schedule.publicHoursNotice}
+                        </p>
+                        <p className="mt-2.5 text-xs leading-relaxed text-ink/65">
+                          Selecione a data de sua preferência no calendário. Nossa equipe validará a
+                          agenda diretamente no WhatsApp ({CLINIC_CONFIG.contact.whatsappDisplay}).
+                        </p>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/35 bg-ivory p-4">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rosegold-dark">
+                      <div className="rounded-2xl border border-champagne-400/45 bg-alabaster p-4">
+                        <p className="font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-600">
                           Data selecionada
                         </p>
                         {dateIso ? (
-                          <p className="animate-step-in mt-1 font-serif text-lg font-semibold leading-snug text-wine-800">
+                          <p className="animate-step-in mt-1 font-display text-lg leading-snug text-plum-800">
                             {formatDisplayDatePtBr(dateIso)}
                           </p>
                         ) : (
-                          <p className="mt-1 text-xs text-wine-800/60">
+                          <p className="mt-1 text-xs text-ink/60">
                             Escolha um dia disponível no calendário.
                           </p>
                         )}
@@ -986,38 +959,38 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               {step === 4 && (
                 <div key="step-4" className="animate-step-in">
                   <div className="mb-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+                    <p className="font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
                       Etapa 04 de 05
                     </p>
-                    <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+                    <h3 className="mt-0.5 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
                       Escolha o horário
                     </h3>
-                    <p className="mt-1 text-sm text-wine-800/75">
-                      {formatDisplayDatePtBr(dateIso)}
-                      {selectedDaySchedule ? ` · Expediente: ${selectedDaySchedule.label}` : ''}
+                    <p className="mt-1 text-sm text-ink/75">
+                      {formatDisplayDatePtBr(dateIso)} · Preferência sujeita a confirmação pelo
+                      WhatsApp
                     </p>
                   </div>
 
                   {errors.time && (
-                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-wine-600/40 bg-wine-50 px-4 py-3 text-xs font-medium text-wine-800">
+                    <div className="mb-4 flex items-center gap-2 rounded-2xl border border-plum-600/40 bg-plum-50 px-4 py-3 text-xs font-medium text-plum-800">
                       <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {errors.time}
                     </div>
                   )}
 
                   {daySlotOptions.length === 0 ? (
-                    <div className="rounded-3xl border border-rosegold/35 bg-blush-100/75 p-7 text-center">
-                      <Clock className="mx-auto h-8 w-8 text-rosegold-dark" aria-hidden="true" />
-                      <p className="mt-3 font-serif text-2xl font-semibold text-wine-800">
+                    <div className="rounded-3xl border border-champagne-400/45 bg-silk p-7 text-center">
+                      <Clock className="mx-auto h-8 w-8 text-champagne-600" aria-hidden="true" />
+                      <p className="mt-3 font-display text-2xl text-plum-800">
                         Não há horários disponíveis para esta data
                       </p>
-                      <p className="mt-1.5 text-sm text-wine-800/75">
+                      <p className="mt-1.5 text-sm text-ink/75">
                         Volte à etapa anterior e selecione outra data disponível.
                       </p>
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="btn-secondary mt-5"
+                        className="btn-outline-plum mt-5"
                       >
                         Escolher outra data
                       </button>
@@ -1025,7 +998,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   ) : (
                     <div className="space-y-5">
                       {!hasAnyAvailableSlot && (
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rosegold/40 bg-blush-100/80 px-4 py-3 text-xs text-wine-800">
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-champagne-400/45 bg-silk px-4 py-3 text-xs text-plum-800">
                           <span>
                             Todos os horários de hoje já passaram. Selecione outra data no
                             calendário.
@@ -1033,7 +1006,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                           <button
                             type="button"
                             onClick={() => setStep(3)}
-                            className="font-semibold underline underline-offset-2 hover:text-wine-700"
+                            className="font-semibold underline underline-offset-2 hover:text-plum-700"
                           >
                             Alterar data
                           </button>
@@ -1050,7 +1023,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         .filter((g) => g.slots.length > 0)
                         .map((group) => (
                           <div key={group.label}>
-                            <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-rosegold-dark">
+                            <p className="mb-2.5 font-brand text-xs font-semibold uppercase tracking-[0.2em] text-champagne-600">
                               {group.label}
                             </p>
                             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6">
@@ -1072,8 +1045,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                                       !slot.available
                                         ? 'cursor-not-allowed border-red-200 bg-red-50/85 text-red-500/85'
                                         : selected
-                                          ? 'scale-105 border-wine-800 bg-wine-800 text-blush-50 shadow-soft-rose ring-2 ring-rosegold/50'
-                                          : 'border-rosegold/35 bg-blush-50/80 text-wine-800 hover:-translate-y-0.5 hover:border-wine-800/45 hover:bg-blush-200/80 active:scale-95'
+                                          ? 'scale-105 border-plum-800 bg-plum-800 text-champagne-50 shadow-soft-gold ring-2 ring-champagne-400/55'
+                                          : 'border-champagne-400/45 bg-silk/70 text-plum-800 hover:-translate-y-0.5 hover:border-plum-800/45 hover:bg-champagne-100 active:scale-95'
                                     }`}
                                   >
                                     <span>{slot.time}</span>
@@ -1091,9 +1064,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         ))}
 
                       {/* Legenda de horários disponíveis / indisponíveis com X */}
-                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-wine-800/75">
+                      <div className="flex flex-wrap items-center gap-4 text-[11px] text-ink/75">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-3 w-3 rounded-full border border-rosegold/45 bg-blush-50" />
+                          <span className="h-3 w-3 rounded-full border border-champagne-400/55 bg-silk" />
                           Disponível
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-red-700">
@@ -1108,20 +1081,20 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       <div
                         className={`rounded-3xl border p-4 transition-all duration-300 sm:p-5 ${
                           useCustomTime
-                            ? 'border-wine-800/50 bg-blush-100/80 shadow-soft-rose'
-                            : 'border-rosegold/35 bg-blush-50/75'
+                            ? 'border-plum-800/50 bg-silk shadow-soft-gold'
+                            : 'border-champagne-400/45 bg-silk/55'
                         }`}
                       >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blush-200 text-wine-800">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-champagne-100 text-plum-800">
                               <Clock className="h-4 w-4" aria-hidden="true" />
                             </span>
                             <div>
-                              <p className="text-sm font-semibold text-wine-800">
+                              <p className="text-sm font-semibold text-plum-800">
                                 Horário personalizado
                               </p>
-                              <p className="text-xs text-wine-800/70">
+                              <p className="text-xs text-ink/70">
                                 Precisa de um horário diferente dos horários padrão? Informe
                                 manualmente abaixo.
                               </p>
@@ -1134,8 +1107,8 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                             aria-pressed={useCustomTime}
                             className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                               useCustomTime
-                                ? 'bg-wine-800 text-blush-50 shadow-sm'
-                                : 'border border-rosegold/55 bg-ivory text-wine-800 hover:bg-blush-200/70'
+                                ? 'bg-plum-800 text-champagne-50 shadow-sm'
+                                : 'border border-champagne-400/60 bg-alabaster text-plum-800 hover:bg-champagne-100'
                             }`}
                           >
                             {useCustomTime ? 'Horário personalizado ativo' : 'Horário personalizado'}
@@ -1143,10 +1116,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         </div>
 
                         {useCustomTime && (
-                          <div className="animate-step-in mt-4 border-t border-rosegold/25 pt-4">
+                          <div className="animate-step-in mt-4 border-t border-champagne-300/35 pt-4">
                             <label
                               htmlFor="custom-time-input"
-                              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-wine-800"
+                              className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-plum-800"
                             >
                               Informe o horário desejado (HH:mm)
                             </label>
@@ -1156,10 +1129,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                                 type="time"
                                 value={customTimeInput}
                                 onChange={(e) => handleCustomTimeChange(e.target.value)}
-                                className="w-full rounded-2xl border border-rosegold/45 bg-ivory px-4 py-2.5 text-sm font-semibold text-wine-800 focus:border-wine-800/55 focus:outline-none focus:ring-2 focus:ring-blush-200 sm:max-w-[200px]"
+                                className="w-full rounded-2xl border border-champagne-400/55 bg-alabaster px-4 py-2.5 text-sm font-semibold text-plum-800 focus:border-plum-800/55 focus:outline-none focus:ring-2 focus:ring-champagne-200 sm:max-w-[200px]"
                               />
-                              <span className="text-xs text-wine-800/70">
-                                Expediente neste dia: {selectedDaySchedule?.label}
+                              <span className="text-xs text-ink/70">
+                                {selectedDaySchedule
+                                  ? `Faixa configurada: ${selectedDaySchedule.label}`
+                                  : CLINIC_CONFIG.schedule.publicHoursNotice}
                               </span>
                             </div>
 
@@ -1168,13 +1143,13 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                                 role="status"
                                 className={`mt-2.5 flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium ${
                                   customTimeStatus.valid
-                                    ? 'border border-rosegold/40 bg-ivory text-wine-800'
+                                    ? 'border border-champagne-400/50 bg-alabaster text-plum-800'
                                     : 'border border-red-200 bg-red-50 text-red-700'
                                 }`}
                               >
                                 {customTimeStatus.valid ? (
                                   <CheckCircle2
-                                    className="h-4 w-4 shrink-0 text-wine-800"
+                                    className="h-4 w-4 shrink-0 text-plum-800"
                                     aria-hidden="true"
                                   />
                                 ) : (
@@ -1190,9 +1165,9 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                         )}
                       </div>
 
-                      <p className="text-xs text-wine-800/65">
-                        Os horários seguem o expediente da clínica e a confirmação final é realizada
-                        pela equipe no WhatsApp.
+                      <p className="text-xs text-ink/65">
+                        {CLINIC_CONFIG.schedule.publicHoursNotice} A confirmação final da data e do
+                        horário é realizada pela equipe no WhatsApp.
                       </p>
                     </div>
                   )}
@@ -1203,116 +1178,114 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               {step === 5 && (
                 <div key="step-5" className="animate-step-in">
                   <div className="mb-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+                    <p className="font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
                       Etapa 05 de 05
                     </p>
-                    <h3 className="mt-0.5 font-serif text-2xl font-semibold text-wine-800 sm:text-3xl">
+                    <h3 className="mt-0.5 font-display text-2xl font-normal text-plum-800 sm:text-3xl">
                       Revise sua solicitação
                     </h3>
                   </div>
 
-                  <div className="rounded-3xl border border-rosegold/35 bg-gradient-to-br from-blush-50 via-ivory to-blush-100/75 p-5 shadow-soft-rose sm:p-6">
+                  <div className="rounded-3xl border border-champagne-400/45 bg-gradient-to-br from-silk via-alabaster to-champagne-50 p-5 shadow-soft-gold sm:p-6">
                     <dl className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
                         <div className="flex items-center justify-between">
-                          <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                          <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                             Nome
                           </dt>
                           <button
                             type="button"
                             onClick={() => setStep(1)}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-wine-800/70 transition-colors hover:bg-blush-100 hover:text-wine-800"
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink/70 transition-colors hover:bg-silk hover:text-plum-800"
                           >
                             <Edit3 className="h-3 w-3" /> Editar
                           </button>
                         </div>
-                        <dd className="mt-1 text-sm font-semibold text-wine-800">{name}</dd>
+                        <dd className="mt-1 text-sm font-semibold text-plum-800">{name}</dd>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
-                        <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
+                        <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                           E-mail
                         </dt>
-                        <dd className="mt-1 break-all text-sm font-semibold text-wine-800">
+                        <dd className="mt-1 break-all text-sm font-semibold text-plum-800">
                           {email}
                         </dd>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
-                        <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
+                        <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                           Telefone
                         </dt>
-                        <dd className="mt-1 text-sm font-semibold text-wine-800">{phone}</dd>
+                        <dd className="mt-1 text-sm font-semibold text-plum-800">{phone}</dd>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
                         <div className="flex items-center justify-between">
-                          <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                          <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                             Procedimento
                           </dt>
                           <button
                             type="button"
                             onClick={() => setStep(2)}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-wine-800/70 transition-colors hover:bg-blush-100 hover:text-wine-800"
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink/70 transition-colors hover:bg-silk hover:text-plum-800"
                           >
                             <Edit3 className="h-3 w-3" /> Alterar
                           </button>
                         </div>
-                        <dd className="mt-1 font-serif text-lg font-semibold text-wine-800">
+                        <dd className="mt-1 font-display text-lg text-plum-800">
                           {selectedService?.name}
                         </dd>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
                         <div className="flex items-center justify-between">
-                          <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                          <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                             Data
                           </dt>
                           <button
                             type="button"
                             onClick={() => setStep(3)}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-wine-800/70 transition-colors hover:bg-blush-100 hover:text-wine-800"
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink/70 transition-colors hover:bg-silk hover:text-plum-800"
                           >
                             <Edit3 className="h-3 w-3" /> Alterar
                           </button>
                         </div>
-                        <dd className="mt-1 text-sm font-semibold text-wine-800">
+                        <dd className="mt-1 text-sm font-semibold text-plum-800">
                           {formatShortDatePtBr(dateIso)}{' '}
-                          <span className="block text-xs font-normal text-wine-800/70">
+                          <span className="block text-xs font-normal text-ink/70">
                             {formatDisplayDatePtBr(dateIso)}
                           </span>
                         </dd>
                       </div>
 
-                      <div className="rounded-2xl border border-rosegold/25 bg-ivory p-3.5">
+                      <div className="rounded-2xl border border-champagne-300/40 bg-alabaster p-3.5">
                         <div className="flex items-center justify-between">
-                          <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-rosegold-dark">
+                          <dt className="font-brand text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne-600">
                             Horário
                           </dt>
                           <button
                             type="button"
                             onClick={() => setStep(4)}
-                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-wine-800/70 transition-colors hover:bg-blush-100 hover:text-wine-800"
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-ink/70 transition-colors hover:bg-silk hover:text-plum-800"
                           >
                             <Edit3 className="h-3 w-3" /> Alterar
                           </button>
                         </div>
-                        <dd className="mt-1 font-serif text-xl font-semibold text-wine-800">
-                          {timeSlot}
-                        </dd>
+                        <dd className="mt-1 font-display text-xl text-plum-800">{timeSlot}</dd>
                       </div>
                     </dl>
 
-                    <div className="mt-4 rounded-2xl border border-rosegold/30 bg-blush-200/60 px-4 py-3 text-xs leading-relaxed text-wine-800/85">
+                    <div className="mt-4 rounded-2xl border border-champagne-400/40 bg-champagne-100/70 px-4 py-3 text-xs leading-relaxed text-plum-900">
                       <strong>Importante:</strong> Este formulário encaminha sua solicitação de
-                      agendamento para o WhatsApp oficial da clínica (
+                      agendamento para o WhatsApp oficial da {CLINIC_CONFIG.shortBrand} (
                       {CLINIC_CONFIG.contact.whatsappDisplay}). A confirmação do horário é realizada
                       manualmente pela nossa equipe.
                     </div>
 
                     {submittedNotice && (
-                      <div className="animate-step-in mt-3.5 flex items-center gap-2.5 rounded-2xl border border-rosegold/45 bg-blush-100 px-4 py-3 text-xs font-medium text-wine-800">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-wine-800" />
+                      <div className="animate-step-in mt-3.5 flex items-center gap-2.5 rounded-2xl border border-champagne-400/55 bg-silk px-4 py-3 text-xs font-medium text-plum-800">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-plum-800" />
                         <span>
                           Sua solicitação foi preparada e aberta no WhatsApp. Caso a janela não
                           tenha aberto automaticamente, clique novamente em Agendar agora.
@@ -1324,18 +1297,18 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
               )}
 
               {/* Rodapé de navegação entre etapas */}
-              <div className="mt-6 flex flex-col-reverse items-center justify-between gap-3 border-t border-rosegold/20 pt-5 sm:flex-row">
+              <div className="mt-6 flex flex-col-reverse items-center justify-between gap-3 border-t border-champagne-300/35 pt-5 sm:flex-row">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="btn-secondary w-full sm:w-auto"
+                    className="btn-outline-plum w-full sm:w-auto"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Voltar</span>
                   </button>
                 ) : (
-                  <p className="text-xs text-wine-800/60">
+                  <p className="text-xs text-ink/60">
                     * Campos obrigatórios para envio da solicitação.
                   </p>
                 )}
@@ -1344,7 +1317,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="btn-primary w-full sm:w-auto"
+                    className="btn-plum w-full sm:w-auto"
                   >
                     <span>Continuar</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1353,7 +1326,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                   <button
                     type="button"
                     onClick={handleConfirmWhatsApp}
-                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-wine-800 px-8 py-3.5 text-sm font-semibold tracking-wide text-blush-50 shadow-editorial transition-all duration-300 hover:-translate-y-0.5 hover:bg-wine-700 hover:shadow-card-hover active:scale-[0.98] sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-plum-800 px-8 py-3.5 text-sm font-semibold tracking-wide text-champagne-50 shadow-atelier transition-all duration-300 hover:-translate-y-0.5 hover:bg-plum-700 hover:shadow-card-mh-hover active:scale-[0.98] sm:w-auto"
                   >
                     <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
                     <span>Agendar agora</span>

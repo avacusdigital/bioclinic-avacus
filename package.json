@@ -1,5 +1,5 @@
 {
-  "name": "bioclinic-estetica-avancada",
+  "name": "dra-mariana-harkbart-mh-clinic",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -22,9 +22,9 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
-    "jimp": "^2.0.0",
-    "png-to-ico": "^3.0.2",
-    "postcss": "^8.4.49",
+    "jimp": "^1.6.0",
+    "png-to-ico": "^2.1.8",
+    "postcss": "^10.4.49",
     "tailwindcss": "^3.4.16",
     "typescript": "^5.7.2",
     "vite": "^6.0.3"

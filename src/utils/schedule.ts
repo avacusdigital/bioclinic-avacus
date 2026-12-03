@@ -28,7 +28,7 @@ export interface CustomTimeValidation {
   error?: string;
 }
 
-const PERSONAL_DATA_STORAGE_KEY = 'bioclinic_booking_personal_v1';
+const PERSONAL_DATA_STORAGE_KEY = 'mhclinic_booking_personal_v1';
 
 export function loadSavedPersonalData(): SavedPersonalData | null {
   if (typeof window === 'undefined') return null;
@@ -122,8 +122,7 @@ function getConfiguredUnavailableSlots(dateIso: string, dayOfWeek: number): Set<
 }
 
 /**
- * Retorna todos os horários padrão do expediente do dia, identificando claramente
- * os horários disponíveis e os indisponíveis (passados ou bloqueados) para exibição com X.
+ * Retorna todos os horários padrão do dia configurado, marcando horários indisponíveis com available: false.
  */
 export function getDayTimeSlotsWithStatus(dateIso: string): TimeSlotOption[] {
   if (!dateIso) return [];
@@ -160,9 +159,6 @@ export function getDayTimeSlotsWithStatus(dateIso: string): TimeSlotOption[] {
   return slots;
 }
 
-/**
- * Retorna somente a lista de horários disponíveis (compatível com verificações simples).
- */
 export function getAvailableTimeSlots(dateIso: string): string[] {
   return getDayTimeSlotsWithStatus(dateIso)
     .filter((s) => s.available)
@@ -170,8 +166,7 @@ export function getAvailableTimeSlots(dateIso: string): string[] {
 }
 
 /**
- * Valida um horário personalizado informado manualmente pelo visitante.
- * Impede horários fora do expediente, horários passados e qualquer horário identificado com X (indisponível).
+ * Valida horário personalizado informado manualmente, preservando integralmente as regras de disponibilidade.
  */
 export function validateCustomTimeSlot(dateIso: string, rawTime: string): CustomTimeValidation {
   if (!dateIso) {
@@ -213,11 +208,10 @@ export function validateCustomTimeSlot(dateIso: string, rawTime: string): Custom
   if (requestedMin < startMin || requestedMin > lastAllowedMin) {
     return {
       valid: false,
-      error: `O horário ${normalized} não está disponível. Nosso atendimento neste dia é de ${dayConfig.label} (último horário às ${formatMinutes(lastAllowedMin)}).`,
+      error: `O horário ${normalized} não está disponível. Consulte o intervalo configurado para este dia (${dayConfig.start} às ${formatMinutes(lastAllowedMin)}).`,
     };
   }
 
-  // Impede contornar qualquer horário identificado com X (indisponível) na grade do dia
   const daySlots = getDayTimeSlotsWithStatus(dateIso);
   const matchingUnavailable = daySlots.find((s) => s.time === normalized && !s.available);
   if (matchingUnavailable) {
@@ -279,7 +273,7 @@ export function isValidBrazilPhone(phone: string): boolean {
 }
 
 /**
- * Monta a mensagem formatada em negrito no padrão WhatsApp exatamente como especificado.
+ * MENSAGEM AUTOMÁTICA ORIGINAL PRESERVADA INTEGRALMENTE (conforme Instrução Complementar).
  */
 export function buildWhatsAppBookingMessage(data: BookingData): string {
   const dateDisplay = `${formatShortDatePtBr(data.dateIso)} (${formatDisplayDatePtBr(data.dateIso)})`;

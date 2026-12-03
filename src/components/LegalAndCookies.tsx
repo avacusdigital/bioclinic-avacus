@@ -11,7 +11,7 @@ export interface CookiePreferences {
   updatedAt: string;
 }
 
-const CONSENT_STORAGE_KEY = 'bioclinic_cookie_consent_v1';
+export const CONSENT_STORAGE_KEY = 'mhclinic_cookie_consent_v1';
 
 export function loadStoredConsent(): CookiePreferences | null {
   if (typeof window === 'undefined') return null;
@@ -33,7 +33,7 @@ export function loadStoredConsent(): CookiePreferences | null {
   }
 }
 
-function saveConsent(prefs: CookiePreferences): void {
+export function saveConsent(prefs: CookiePreferences): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(prefs));
@@ -63,15 +63,17 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
     <aside
       role="dialog"
       aria-label="Consentimento de cookies"
-      className="animate-step-in fixed inset-x-3 bottom-3 z-50 mx-auto max-w-5xl rounded-3xl border border-rosegold/40 bg-ivory/95 p-5 shadow-editorial backdrop-blur-xl sm:inset-x-6 sm:bottom-5 sm:p-6"
+      className="animate-step-in fixed inset-x-3 bottom-3 z-50 mx-auto max-w-5xl rounded-3xl border border-champagne-400/50 bg-alabaster/95 p-5 shadow-atelier backdrop-blur-xl sm:inset-x-6 sm:bottom-5 sm:p-6"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blush-200 text-wine-800">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-plum-800 text-champagne-200">
             <Cookie className="h-5 w-5" aria-hidden="true" />
           </span>
-          <div className="text-xs leading-relaxed text-wine-800/85 sm:text-[13px]">
-            <p className="font-semibold text-wine-800">Sua privacidade na {CLINIC_CONFIG.name}</p>
+          <div className="text-xs leading-relaxed text-ink/85 sm:text-[13px]">
+            <p className="font-semibold text-plum-800">
+              Sua privacidade na {CLINIC_CONFIG.name}
+            </p>
             <p className="mt-1">
               Utilizamos cookies estritamente necessários para o funcionamento seguro deste site.
               Cookies analíticos e de marketing permanecem desativados até o seu consentimento.
@@ -79,7 +81,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
               <button
                 type="button"
                 onClick={onOpenCookiePolicy}
-                className="font-semibold text-wine-800 underline decoration-rosegold underline-offset-2 hover:text-wine-700"
+                className="font-semibold text-plum-800 underline decoration-champagne-500 underline-offset-2 hover:text-plum-700"
               >
                 Política de Cookies
               </button>
@@ -92,7 +94,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
           <button
             type="button"
             onClick={onCustomize}
-            className="inline-flex items-center gap-1.5 rounded-full border border-rosegold/45 bg-ivory px-4 py-2.5 text-xs font-medium text-wine-800 transition-all hover:bg-blush-100"
+            className="inline-flex items-center gap-1.5 rounded-full border border-champagne-400/60 bg-alabaster px-4 py-2.5 text-xs font-medium text-plum-800 transition-all hover:bg-silk"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Personalizar</span>
@@ -100,14 +102,14 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
           <button
             type="button"
             onClick={onRejectNonEssential}
-            className="rounded-full border border-wine-800/30 bg-blush-100 px-4 py-2.5 text-xs font-semibold text-wine-800 transition-all hover:bg-blush-200"
+            className="rounded-full border border-plum-800/30 bg-silk px-4 py-2.5 text-xs font-semibold text-plum-800 transition-all hover:bg-sand"
           >
             Rejeitar não essenciais
           </button>
           <button
             type="button"
             onClick={onAcceptAll}
-            className="rounded-full bg-wine-800 px-5 py-2.5 text-xs font-semibold text-blush-50 shadow-sm transition-all hover:bg-wine-700"
+            className="rounded-full bg-plum-800 px-5 py-2.5 text-xs font-semibold text-champagne-50 shadow-sm transition-all hover:bg-plum-700"
           >
             Aceitar todos
           </button>
@@ -165,20 +167,20 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="cookie-prefs-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-wine-900/45 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-plum-950/50 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-step-in max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border border-rosegold/35 bg-ivory p-6 shadow-editorial sm:p-8"
+        className="animate-step-in max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[2rem] border border-champagne-400/45 bg-alabaster p-6 shadow-atelier sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-rosegold-dark">
+            <span className="inline-flex items-center gap-1.5 font-brand text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-600">
               <Shield className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>LGPD & Privacidade</span>
+              <span>LGPD &amp; Privacidade</span>
             </span>
-            <h3 id="cookie-prefs-title" className="mt-1 font-serif text-3xl font-semibold text-wine-800">
+            <h3 id="cookie-prefs-title" className="mt-1 font-display text-3xl text-plum-800">
               Preferências de Cookies
             </h3>
           </div>
@@ -186,37 +188,35 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Fechar preferências de cookies"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-rosegold/35 text-wine-800 hover:bg-blush-100"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-champagne-400/45 text-plum-800 hover:bg-silk"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mt-3 text-xs leading-relaxed text-wine-800/75 sm:text-sm">
+        <p className="mt-3 text-xs leading-relaxed text-ink/75 sm:text-sm">
           Gerencie suas escolhas de consentimento. Cookies não essenciais permanecem desativados por
           padrão e só são ativados caso você autorize.
         </p>
 
         <div className="mt-6 space-y-4">
-          {/* Estritamente Necessários */}
-          <div className="flex items-start justify-between gap-4 rounded-2xl border border-rosegold/25 bg-blush-50 p-4">
+          <div className="flex items-start justify-between gap-4 rounded-2xl border border-champagne-300/40 bg-silk p-4">
             <div>
-              <p className="text-sm font-semibold text-wine-800">Estritamente Necessários</p>
-              <p className="mt-1 text-xs leading-relaxed text-wine-800/75">
+              <p className="text-sm font-semibold text-plum-800">Estritamente Necessários</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink/75">
                 Essenciais para a navegação segura, acessibilidade e armazenamento da sua escolha de
                 cookies. Sempre ativos.
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-wine-800/10 px-3 py-1 text-[11px] font-semibold text-wine-800">
+            <span className="shrink-0 rounded-full bg-plum-800/10 px-3 py-1 text-[11px] font-semibold text-plum-800">
               Sempre ativo
             </span>
           </div>
 
-          {/* Analíticos */}
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-rosegold/25 bg-ivory p-4 transition-colors hover:bg-blush-50/70">
+          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-champagne-300/40 bg-alabaster p-4 transition-colors hover:bg-silk/70">
             <div>
-              <p className="text-sm font-semibold text-wine-800">Cookies Analíticos</p>
-              <p className="mt-1 text-xs leading-relaxed text-wine-800/75">
+              <p className="text-sm font-semibold text-plum-800">Cookies Analíticos</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink/75">
                 Ajudam a compreender estatísticas agregadas de acesso e desempenho do site, caso
                 ferramentas de medição sejam habilitadas futuramente.
               </p>
@@ -225,15 +225,14 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
               type="checkbox"
               checked={analytics}
               onChange={(e) => setAnalytics(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-wine-800"
+              className="mt-1 h-5 w-5 shrink-0 accent-plum-800"
             />
           </label>
 
-          {/* Marketing */}
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-rosegold/25 bg-ivory p-4 transition-colors hover:bg-blush-50/70">
+          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-champagne-300/40 bg-alabaster p-4 transition-colors hover:bg-silk/70">
             <div>
-              <p className="text-sm font-semibold text-wine-800">Cookies de Marketing</p>
-              <p className="mt-1 text-xs leading-relaxed text-wine-800/75">
+              <p className="text-sm font-semibold text-plum-800">Cookies de Marketing</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink/75">
                 Utilizados apenas quando autorizados para mensuração de campanhas de comunicação
                 externas. Desativados por padrão.
               </p>
@@ -242,7 +241,7 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
               type="checkbox"
               checked={marketing}
               onChange={(e) => setMarketing(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-wine-800"
+              className="mt-1 h-5 w-5 shrink-0 accent-plum-800"
             />
           </label>
         </div>
@@ -260,11 +259,11 @@ export const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
               saveConsent(next);
               onSave(next);
             }}
-            className="btn-secondary py-2.5 text-xs"
+            className="btn-outline-plum py-2.5 text-xs"
           >
             Rejeitar não essenciais
           </button>
-          <button type="button" onClick={handleSave} className="btn-primary py-2.5 text-xs">
+          <button type="button" onClick={handleSave} className="btn-plum py-2.5 text-xs">
             Salvar preferências
           </button>
         </div>
@@ -310,69 +309,69 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="legal-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-wine-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-plum-950/55 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-step-in flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-rosegold/35 bg-ivory shadow-editorial"
+        className="animate-step-in flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[2rem] border border-champagne-400/45 bg-alabaster shadow-atelier"
       >
-        <div className="flex items-center justify-between border-b border-rosegold/20 bg-blush-50 px-6 py-5 sm:px-8">
-          <h3 id="legal-modal-title" className="font-serif text-3xl font-semibold text-wine-800">
+        <div className="flex items-center justify-between border-b border-champagne-300/35 bg-silk px-6 py-5 sm:px-8">
+          <h3 id="legal-modal-title" className="font-display text-3xl text-plum-800">
             {titles[activeDoc]}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar documento"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-rosegold/35 text-wine-800 hover:bg-blush-200/70"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-champagne-400/45 text-plum-800 hover:bg-sand/70"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="space-y-5 overflow-y-auto px-6 py-6 text-sm leading-relaxed text-wine-800/85 sm:px-8">
+        <div className="space-y-5 overflow-y-auto px-6 py-6 text-sm leading-relaxed text-ink/85 sm:px-8">
           {activeDoc === 'privacy' && (
             <>
               <p>
-                A <strong>{CLINIC_CONFIG.name}</strong> respeita a sua privacidade e trata dados
-                pessoais em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº
-                13.709/2018 — LGPD).
+                A <strong>{CLINIC_CONFIG.name}</strong> ({CLINIC_CONFIG.legalName} — CNPJ{' '}
+                {CLINIC_CONFIG.cnpj}) respeita a sua privacidade e trata dados pessoais em
+                conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 —
+                LGPD).
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 1. Quais dados são coletados
               </h4>
               <p>
                 Ao utilizar o formulário de solicitação de agendamento neste site, coletamos apenas
-                os dados estritamente necessários para encaminhar seu pedido ao WhatsApp da clínica:
-                nome completo, endereço de e-mail, número de telefone/WhatsApp, procedimento de
-                interesse, data e horário desejados. Não solicitamos dados sensíveis de saúde nem
+                os dados estritamente necessários para encaminhar seu pedido ao WhatsApp oficial da
+                clínica: nome completo, endereço de e-mail, número de telefone/WhatsApp, procedimento
+                de interesse, data e horário desejados. Não solicitamos dados sensíveis de saúde nem
                 endereço residencial no site.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 2. Finalidade e forma de utilização
               </h4>
               <p>
-                As informações preenchidas no formulário são organizadas localmente no seu
-                navegador para gerar a mensagem enviada voluntariamente por você ao WhatsApp oficial
-                da clínica ({CLINIC_CONFIG.contact.whatsappDisplay}). A equipe utiliza esses dados
-                unicamente para responder à sua solicitação, verificar disponibilidade e confirmar o
-                atendimento.
+                As informações preenchidas no formulário são organizadas localmente no seu navegador
+                para gerar a mensagem enviada voluntariamente por você ao WhatsApp oficial da clínica
+                ({CLINIC_CONFIG.contact.whatsappDisplay}). A equipe utiliza esses dados unicamente
+                para responder à sua solicitação, verificar disponibilidade e confirmar o atendimento.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 3. Compartilhamento com terceiros
               </h4>
               <p>
                 Ao prosseguir para o envio via WhatsApp ou acessar o mapa incorporado do Google Maps
-                e o link de avaliações do Google, aplicam-se também as respectivas políticas de
+                e os perfis oficiais em redes sociais, aplicam-se também as respectivas políticas de
                 privacidade dessas plataformas externas. Não comercializamos nem cedemos dados
                 pessoais a terceiros para fins publicitários.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 4. Direitos dos titulares (Art. 18 da LGPD)
               </h4>
               <p>
@@ -382,25 +381,27 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
                 eventual compartilhamento.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 5. Canais de contato e identificação do controlador
               </h4>
               <p>
-                <strong>Controlador:</strong> {CLINIC_CONFIG.name} — Responsável:{' '}
-                {CLINIC_CONFIG.professional.name} ({CLINIC_CONFIG.professional.registration})
+                <strong>Controlador:</strong> {CLINIC_CONFIG.legalName} — CNPJ {CLINIC_CONFIG.cnpj}
+                <br />
+                <strong>Responsável Técnica:</strong> {CLINIC_CONFIG.professional.name} (
+                {CLINIC_CONFIG.professional.registration})
                 <br />
                 <strong>Endereço:</strong> {CLINIC_CONFIG.contact.address.full}
                 <br />
-                <strong>E-mail para assuntos de privacidade:</strong> {CLINIC_CONFIG.contact.email}
+                <strong>E-mail para assuntos de privacidade:</strong>{' '}
+                {CLINIC_CONFIG.contact.emailCommercial}
                 <br />
-                <strong>Telefone / WhatsApp:</strong> {CLINIC_CONFIG.contact.phoneDisplay}
+                <strong>WhatsApp:</strong> {CLINIC_CONFIG.contact.whatsappDisplay}
               </p>
 
-              <div className="rounded-2xl border border-rosegold/35 bg-blush-100/75 p-4 text-xs text-wine-800">
-                <strong>Nota de revisão antes da publicação:</strong> Caso aplicável à estrutura
-                jurídica da clínica, incluir antes do lançamento oficial a Razão Social, o número de
-                CNPJ e a identificação formal do Encarregado pelo Tratamento de Dados Pessoais
-                (DPO).
+              <div className="rounded-2xl border border-champagne-400/45 bg-silk p-4 text-xs text-plum-800">
+                <strong>Nota institucional:</strong> Caso a clínica designe um Encarregado pelo
+                Tratamento de Dados Pessoais (DPO) específico, recomenda-se atualizar o canal de
+                contato correspondente nesta política.
               </div>
             </>
           )}
@@ -413,9 +414,7 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
                 gerenciar suas preferências.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
-                1. Categorias de cookies
-              </h4>
+              <h4 className="font-display text-2xl text-plum-800">1. Categorias de cookies</h4>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong>Estritamente necessários:</strong> indispensáveis para o funcionamento
@@ -432,7 +431,7 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
                 </li>
               </ul>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 2. Como alterar ou revogar seu consentimento
               </h4>
               <p>
@@ -447,7 +446,7 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
                   onClose();
                   onOpenCookiePreferences();
                 }}
-                className="btn-secondary py-2.5 text-xs"
+                className="btn-outline-plum py-2.5 text-xs"
               >
                 Abrir Preferências de Cookies
               </button>
@@ -457,56 +456,49 @@ export const LegalDocumentModal: React.FC<LegalDocumentModalProps> = ({
           {activeDoc === 'terms' && (
             <>
               <p>
-                Ao acessar e navegar no site institucional da <strong>{CLINIC_CONFIG.name}</strong>,
-                você concorda com os presentes Termos de Uso.
+                Ao acessar e navegar no site institucional da <strong>{CLINIC_CONFIG.name}</strong>{' '}
+                ({CLINIC_CONFIG.legalName}, CNPJ {CLINIC_CONFIG.cnpj}), você concorda com os
+                presentes Termos de Uso.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 1. Caráter informativo do conteúdo
               </h4>
               <p>
-                As informações apresentadas sobre procedimentos estéticos faciais e corporais possuem
-                caráter exclusivamente informativo e não substituem avaliação presencial realizada
-                pela profissional responsável ({CLINIC_CONFIG.professional.name} —{' '}
-                {CLINIC_CONFIG.professional.registration}).
+                As informações apresentadas sobre harmonização facial, rejuvenescimento facial e
+                corporal e saúde integrativa possuem caráter exclusivamente informativo e não
+                substituem avaliação presencial realizada pela profissional responsável (
+                {CLINIC_CONFIG.professional.name} — {CLINIC_CONFIG.professional.registration}).
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
+              <h4 className="font-display text-2xl text-plum-800">
                 2. Solicitação de agendamento
               </h4>
               <p>
                 O preenchimento do formulário de agendamento no site envia uma solicitação ao
-                WhatsApp oficial da clínica e não constitui reserva automática de horário. A
-                confirmação da data e do horário depende de validação pela equipe de atendimento.
+                WhatsApp oficial da clínica ({CLINIC_CONFIG.contact.whatsappDisplay}) e não
+                constitui reserva automática de horário. A confirmação da data e do horário depende
+                de validação pela equipe de atendimento.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
-                3. Galeria ilustrativa
-              </h4>
+              <h4 className="font-display text-2xl text-plum-800">3. Resultados individuais</h4>
               <p>
-                Imagens identificadas como demonstrações ilustrativas têm finalidade exclusiva de
-                apresentação visual da interface e não representam promessa ou garantia de resultado
-                clínico individual.
+                Cada tratamento estético depende de avaliação presencial e resposta biológica
+                individual, não havendo promessa ou garantia de resultado clínico padronizado.
               </p>
 
-              <h4 className="font-serif text-2xl font-semibold text-wine-800">
-                4. Propriedade intelectual
-              </h4>
+              <h4 className="font-display text-2xl text-plum-800">4. Propriedade intelectual</h4>
               <p>
-                A marca, o logotipo oficial, os textos institucionais e o design deste site pertencem
-                à {CLINIC_CONFIG.name} e são protegidos pela legislação aplicável.
+                A marca {CLINIC_CONFIG.shortBrand}, o logotipo oficial, os textos institucionais e o
+                design deste site pertencem à {CLINIC_CONFIG.legalName} e são protegidos pela
+                legislação aplicável. Foro da comarca de Vitória da Conquista - BA.
               </p>
-
-              <div className="rounded-2xl border border-rosegold/35 bg-blush-100/75 p-4 text-xs text-wine-800">
-                <strong>Nota de revisão antes da publicação:</strong> Confirmar razão social, CNPJ e
-                foro competente conforme orientação jurídica da clínica antes da publicação final.
-              </div>
             </>
           )}
         </div>
 
-        <div className="border-t border-rosegold/20 bg-blush-50/70 px-6 py-4 text-right sm:px-8">
-          <button type="button" onClick={onClose} className="btn-primary py-2.5 text-xs">
+        <div className="border-t border-champagne-300/35 bg-silk/70 px-6 py-4 text-right sm:px-8">
+          <button type="button" onClick={onClose} className="btn-plum py-2.5 text-xs">
             Fechar
           </button>
         </div>

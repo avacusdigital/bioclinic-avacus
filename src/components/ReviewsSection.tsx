@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, MessageSquareHeart, Star } from 'lucide-react';
+import { ExternalLink, Star } from 'lucide-react';
 import { CLINIC_CONFIG } from '../config/clinic';
 import { GoogleGIcon } from './BrandIcons';
 import { Reveal } from './Reveal';
@@ -9,69 +9,69 @@ export const ReviewsSection: React.FC = () => {
     <section
       id="avaliacoes"
       aria-labelledby="avaliacoes-heading"
-      className="relative scroll-mt-16 overflow-hidden bg-blush-100/80 py-12 sm:py-16"
+      className="relative scroll-mt-[68px] bg-silk py-12 sm:py-14 lg:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-blush-200/90 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="scale">
-          <div className="overflow-hidden rounded-[2rem] border border-rosegold/35 bg-ivory p-8 text-center shadow-editorial sm:p-11 lg:p-12">
-            <div className="mx-auto flex flex-col items-center">
-              <div className="group/badge inline-flex items-center gap-3 rounded-full border border-rosegold/25 bg-blush-50 px-5 py-2.5 shadow-sm transition-shadow duration-300 hover:shadow-soft-rose">
-                <GoogleGIcon className="h-6 w-6 transition-transform duration-300 group-hover/badge:scale-105" />
-                <div
-                  className="flex items-center gap-1"
-                  aria-label="Cinco estrelas douradas decorativas"
+          <div className="surface-plum-atelier relative overflow-hidden rounded-[2rem] border border-champagne-300/35 px-6 py-9 text-champagne-50 shadow-atelier sm:px-10 sm:py-11">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-champagne-200/12 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-champagne-300/10 blur-3xl"
+            />
+
+            <div className="relative flex flex-col items-center justify-between gap-7 text-center md:flex-row md:text-left">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-champagne-300/35 bg-plum-950/45 px-3.5 py-1.5 backdrop-blur-sm">
+                  <GoogleGIcon className="h-4 w-4" />
+                  <span className="font-brand text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-200">
+                    Avaliações no Google
+                  </span>
+                </div>
+
+                <h2
+                  id="avaliacoes-heading"
+                  className="mt-4 font-display text-3xl font-normal text-champagne-50 sm:text-4xl"
                 >
-                  {[0, 1, 2, 3, 4].map((star) => (
+                  Compartilhe sua experiência
+                </h2>
+
+                <p className="mt-2.5 text-sm leading-relaxed text-champagne-100/80 sm:text-base">
+                  Já realizou atendimento na {CLINIC_CONFIG.name}? Sua avaliação no Google ajuda
+                  outras pessoas em {CLINIC_CONFIG.contact.address.city} a conhecerem nosso cuidado
+                  e atendimento.
+                </p>
+
+                <div
+                  className="mt-4 flex items-center justify-center gap-1.5 md:justify-start"
+                  aria-hidden="true"
+                >
+                  {[0, 1, 2, 3, 4].map((idx) => (
                     <Star
-                      key={star}
-                      style={{ transitionDelay: `${star * 35}ms` }}
-                      className="h-4 w-4 fill-[#F4B400] text-[#F4B400] transition-transform duration-300 group-hover/badge:scale-110"
-                      aria-hidden="true"
+                      key={idx}
+                      className="h-4 w-4 fill-champagne-200 text-champagne-200"
                     />
                   ))}
                 </div>
-                <MessageSquareHeart
-                  className="h-4 w-4 text-rosegold-dark transition-transform duration-300 group-hover/badge:scale-110"
-                  aria-hidden="true"
-                />
               </div>
 
-              <h2
-                id="avaliacoes-heading"
-                className="mt-5 font-serif text-3xl font-semibold text-wine-800 sm:text-4xl lg:text-5xl"
-              >
-                Avalie a gente no Google
-              </h2>
-
-              <div aria-hidden="true" className="mt-3.5 h-[2px] w-16 rounded-full bg-rosegold" />
-
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-wine-800/80 sm:text-base">
-                Sua opinião é muito importante para a Bio Clínica Avançada. Se você já viveu a
-                experiência de atendimento conosco, compartilhe sua avaliação no Google e ajude
-                outras pessoas a conhecerem o nosso cuidado.
-              </p>
-
-              <div className="mt-7">
+              <div className="flex shrink-0 flex-col items-center gap-2.5 md:items-end">
                 <a
                   href={CLINIC_CONFIG.reviews.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full border border-rosegold/45 bg-ivory px-8 py-3.5 text-sm font-semibold tracking-wide text-wine-800 shadow-soft-rose transition-all duration-300 hover:-translate-y-0.5 hover:border-wine-800/35 hover:bg-blush-100 hover:shadow-editorial active:scale-[0.98]"
+                  className="btn-champagne px-7 py-3.5"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    <GoogleGIcon className="h-4 w-4" />
-                  </span>
+                  <GoogleGIcon className="h-4 w-4" />
                   <span>Avaliar no Google</span>
-                  <ExternalLink
-                    className="h-4 w-4 text-rosegold-dark transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
+                <span className="text-[11px] text-champagne-200/75">
+                  Abertura direta no perfil oficial do Google
+                </span>
               </div>
             </div>
           </div>

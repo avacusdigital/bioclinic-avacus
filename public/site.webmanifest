@@ -1,11 +1,11 @@
 {
-  "name": "BioClinic Estética Avançada",
-  "short_name": "BioClinic",
-  "description": "Estética Avançada, Harmonização Facial e Corporal em São Luís - MA.",
+  "name": "Clínica Dra. Mariana Harkbart — MH Clinic",
+  "short_name": "MH Clinic",
+  "description": "Harmonização Facial, Rejuvenescimento Facial e Corporal e Saúde Integrativa em Vitória da Conquista - BA.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFDFB",
-  "theme_color": "#F7E4DE",
+  "background_color": "#FAF8F5",
+  "theme_color": "#461E2A",
   "lang": "pt-BR",
   "icons": [
     {
